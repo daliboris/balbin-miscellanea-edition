@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Title</title>
+         </titleStmt>
+         <publicationStmt>
+            <p>Publication Information</p>
+         </publicationStmt>
+         <sourceDesc>
+            <p>Information about the source</p>
+         </sourceDesc>
+      </fileDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <p>Dokument s entitami z Balbínových Miscelaneí.</p>
+         <listPerson>
+            <head>Rody</head>
+            <personGrp xml:id="z-Rozmberka">
+               <persName>
+                  <nameLink>z</nameLink>
+                  <placeName>Rožmberka</placeName>
+               </persName>
+               <persName source="nk-aut:1003">Rožmberkové</persName>
+               <persName source="nk-aut:4003">z Rožmberka</persName>
+               <persName>Rosenberg</persName>
+               <persName>z Rosenberka</persName>
+               <death>1611</death> <!-- BL -->
+               <note source="nk-aut:6780"><p>Český šlechtický rod.</p> </note>
+               <note><p>Panský rod vymřel v roce <date>1611</date> smrtí Petra Voka z Rožmberka.</p></note>
+               <idno type="NK-AUT">jx20060323037</idno>
+               <idno type="NK-AUT-SYS">000335954</idno>
+               <listBibl>
+                  <bibl><author>Zíbrt</author> <citedRange>sv. 1, s. 514-518</citedRange></bibl>
+                  <bibl><author>Paprocký</author>, <title>Diadochus</title> <citedRange>sv. 1, s. 514-518</citedRange></bibl>
+                  <bibl><author>Březan</author>, <title>Rosenberské kroniky krátký a summovni výtah, sepsaný na konci léta 1609 v Třeboni</title></bibl>
+                  <bibl><author><surname>Heermanus</surname>, <forename>Norbert</forename></author>, <title>Rosenberg'sche Chronik</title></bibl>
+                  <bibl><author><forename>Gerard</forename><nameLink>de </nameLink><surname>Roo</surname></author>, <title>Annales oder histor. Chronick der Fürsten zu Österreich</title>,<pubPlace>Augsburg</pubPlace><date>1621</date></bibl>
+                  <bibl><author><forename>B.</forename><surname>Balbin</surname></author>, <title>Balbin B., Tabula exhibens genealogiam inclytae domus principum Ursinorum de R. in Bohemia summo labore et diligentia ex MMSS. Codicibus et memoriis Rosensium concinnata. Miscell. dec. II, lib. II, pars. II.</title><citedRange /></bibl>
+                  <bibl><title>OSN</title><citedRange>sv. 22, s. 28-35</citedRange></bibl>
+                  <bibl><author>Hrdinová</author>, <title>Erby</title><citedRange>s. XXX</citedRange></bibl>
+               </listBibl>
+               <note>
+                  <ref type="NK-AUT">https://aleph.nkp.cz/F/?func=direct&amp;doc_number=000335954&amp;local_base=AUT</ref>
+                  <ref type="Wikipedia">https://cs.wikipedia.org/wiki/Ro%C5%BEmberkov%C3%A9</ref>
+                  <ref type="hiu-biblio">https://biblio.hiu.cas.cz/records/786b90bb-415d-427e-9db9-603d30af3092</ref>
+               </note>
+            </personGrp>
+         </listPerson>
+         <listPerson>
+            <head>Osoby</head>
+            <person xml:id="z-Rozumberka-Petr-Vok">
+               <persName>
+                  <forename>Petr Vok</forename>
+                  <nameLink>z</nameLink>
+                  <placeName>Rožumberka</placeName>
+               </persName>
+               <birth>1539</birth>
+               <death>1611</death>
+               <persName>
+                  <name>Petrus Wok de Rosenberg</name>
+               </persName>
+               <idno type="NK-AUT">jn20000728571</idno>
+               <idno type="NK-AUT-SYS">000071753</idno>
+               <persName source="nk-aut:1001.a">
+                  <name>z Rožmberka, Petr Vok</name>
+               </persName>
+               <persName source="nk-aut:4000.a">
+                  <name>Petr Vok z Rožmberka</name>
+               </persName>
+               <birth source="nk-aut:1001.d">1539</birth>
+               <death source="nk-aut:1001.d">1611</death>
+               <note source="nk-aut:6780"><p>Narozen 1.10.1539 v Českém Krumlově, zemřel 6.11.1611 v Třeboni. Šlechtic, poslední z Rožmberků.</p></note>
+               <listBibl source="nk-aut:670">
+                  <bibl />
+               </listBibl>
+               <note type="additional">
+                  <p>12. vladař rožmberského domu, hejtman Bechyňského kraje</p>
+               </note>
+               <listBibl>
+                  <!-- next -->
+                  <bibl><author>Zíbrt</author><citedRange>sv. 1, s. 516-517</citedRange></bibl>
+                  <!-- before-Balbin -->
+                  <bibl />
+                  <!-- encyclopaedie -->
+                  <bibl><title>OSN</title> <citedRange>sv. 22, s. 34-35</citedRange></bibl>
+                  <!-- outside-hiu -->
+                  <bibl />
+               </listBibl>
+               <note>
+                  <ref type="NK-AUT">https://aleph.nkp.cz/F/?func=direct&amp;doc_number=000071753&amp;local_base=AUT</ref>
+                  <ref type="Wikipedia">https://cs.wikipedia.org/wiki/Petr_Vok_z_Ro%C5%BEmberka</ref>
+                  <ref type="hiu-biblio">https://biblio.hiu.cas.cz/records/34fc8e9f-451a-4376-ad3f-dd28c6d17075</ref>
+                  <ref type="hiu-bio" />
+                  <ref type="reholnici" />
+               </note>
+            </person>
+           <person>
+              <persName resp="#bl">
+                 <forename>Georgius</forename>
+                 <surname>Crugerius</surname>
+              </persName>
+              <birth>1608</birth>
+              <death>1671</death>
+              <persName source="nk-aut:1001.a">
+                 <name>Crugerius, Georgius</name>
+              </persName>
+              <birth source="nk-aut:1001.d">1608</birth>
+              <death source="nk-aut:1001.d">1671</death>
+              <persName source="nk-aut:4001.a">
+                 <forename>Georg</forename>
+                 <surname>Crugerius</surname>
+              </persName>
+              <persName source="nk-aut:4001.a">
+                 <forename>Jiří</forename>
+                 <surname>Kruger</surname>
+              </persName>
+              <persName source="nk-aut:4001.a">
+                 <forename>Georg</forename>
+                 <surname>Krüger</surname>
+              </persName>
+              <note source="nk-aut:6780"><p>Narozen 6.11.1608 v Praze, zemřel 9.3.1671 v Litoměřicích. Katolický kněz, jezuita, pedagog, historický spisovatel.</p></note>
+              <note type="additional">
+                 <p>Od 40. let 17. století v kontaktu s B. Balbínem. Mj. autor genealogických spisů, např. k rodu p. z Rýzmberka.</p>
+              </note>
+              <idno type="NK-AUT">jk01020838</idno>
+              <idno type="NK-AUT-SYS">000003887</idno>
+              <listBibl>
+                 <!-- encyclopaedie -->
+                 <bibl><title>OSN</title> <citedRange>sv. 5, s. 741</citedRange> </bibl>
+              </listBibl>
+              <note>
+                 <ref type="NK-AUT">https://aleph.nkp.cz/F/?func=direct&amp;doc_number=000003887&amp;local_base=AUT</ref>
+                 <ref type="Wikipedia">https://cs.wikipedia.org/wiki/Georgius_Crugerius</ref>
+                 <ref type="BDČZ">https://biblio.hiu.cas.cz/records/528a195d-6454-43b5-9e0b-c999ecb85145</ref>
+                 <ref type="BSČZ">https://biography.hiu.cas.cz/wiki/CRUGERIUS_Georgius_6.11.1608-9.3.1671</ref>
+                 <ref type="Řeholníci">http://reholnici.hiu.cas.cz/katalog/l.dll?hal~1000103934</ref>
+              </note>
+           </person>
+         </listPerson>
+         <listPlace>
+            <head>Místa</head>
+            <place>
+               <placeName resp="#mh">Třeboň</placeName>
+               <region resp="#mh">Jindřichův Hradec</region>
+               <country resp="#mh">Česko</country>
+               <placeName source="nk-aut:151.a">Třeboň (Česko)</placeName>
+               <placeName source="nk-aut:451.a">Wittingau</placeName>
+               <note><p>Zatím neurčeno.</p></note>
+               <idno type="NK-AUT">ge131179</idno>
+               <idno type="NK-AUT-SYS">000131179</idno>
+               <idno type="Wikidata">Q773312</idno>
+               <note>
+                  <ref type="NK-AUT">https://aleph.nkp.cz/F/?func=direct&amp;doc_number=000131179&amp;local_base=AUT</ref>
+                  <ref type="Wikipedia">https://cs.wikipedia.org/wiki//T%C5%99ebo%C5%88</ref>
+                  <ref type="Wikidata">https://www.wikidata.org/wiki/Q773312</ref>
+               </note>
+            </place>
+         </listPlace>
+         <listOrg>
+            <head>Organizace</head>
+            <org>
+               <orgName>Česká dvorská kancelář</orgName>
+               <orgName source="nk-aut:151" />
+               <orgName source="nk-aut:451" />
+               <orgName xml:lang="la">Cancellaria Aulica Bohemica</orgName>
+               <orgName xml:lang="de">Böhmische Hofkanzlei</orgName>
+               <idno type="NK-AUT" />
+               <note><p /></note>
+               <note>
+                  <ref type="AEČD">https://aecd.kpsys.cz/files/164033</ref>
+                  <ref type="Wikipedia">https://cs.wikipedia.org/wiki/%C4%8Cesk%C3%A1_dvorsk%C3%A1_kancel%C3%A1%C5%99</ref>
+                  <ref type="BDČZ" />
+               </note>
+            </org>
+         </listOrg>
+      </body>
+      
+   </text>
+</TEI>
