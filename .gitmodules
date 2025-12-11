@@ -1,0 +1,15 @@
+[submodule "src/includes/log-xpc-lib"]
+	path = src/includes/log-xpc-lib
+	url = git@github.com:daliboris/log-xpc-lib.git
+[submodule "src/includes/docx-xpc-lib"]
+	path = src/includes/docx-xpc-lib
+	url = git@github.com:daliboris/docx-xpc-lib
+[submodule "src/includes/file-system-xpc-lib"]
+	path = src/includes/file-system-xpc-lib
+	url = git@github.com:daliboris/file-system-xpc-lib.git
+[submodule "src/includes/xdoc-xpc-lib"]
+	path = src/includes/xdoc-xpc-lib
+	url = git@github.com:daliboris/xdoc-xpc-lib.git
+[submodule "src/includes/libri-augmentati"]
+	path = src/includes/libri-augmentati
+	url = git@github.com:moravianlibrary/libri-augmentati.git
