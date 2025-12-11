@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Title</title>
+         </titleStmt>
+         <publicationStmt>
+            <p>Publication Information</p>
+         </publicationStmt>
+         <sourceDesc>
+            <p>Information about the source</p>
+         </sourceDesc>
+      </fileDesc>
+   </teiHeader>
+   <facsimile>
+      <facsimile corresp="https://collectiones.manuscriptorium.com/assorted/NKCR__/NKCR__/2/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/"
+         n="NKP">
+         <surface xml:id="srf.nkp.misc.dec-2.lib-1.pb0001_f" n="1*">
+            <graphic n="NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000001"
+               xml:id="grph.onl.nkp.misc.dec-2.lib-1.pb0001_f"
+               url="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000001/full/full/0/default.jpg"
+               corresp="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000001"
+               width="2402px"
+               height="3736px"
+               type="online"/>
+            <graphic xml:id="grph.loc.nkp.misc.dec-2.lib-1.pb0001_f"
+               source="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000001/full/full/0/default.jpg"
+               corresp="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000001"
+               url="resources/facsimiles/misc.dec-2.lib-1/nkp/misc.dec-2.lib-1.pb0001_f.jpg"
+               width="2402px"
+               height="3736px"
+               type="local"/>
+         </surface>
+         <surface xml:id="srf.nkp.misc.dec-2.lib-1.pb0001" n="1">
+            <graphic n="NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000005"
+               xml:id="grph.onl.nkp.misc.dec-2.lib-1.pb0001"
+               url="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000005/full/full/0/default.jpg"
+               corresp="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000005"
+               width="2402px"
+               height="3736px"
+               type="online"/>
+            <graphic xml:id="grph.loc.nkp.misc.dec-2.lib-1.pb0001"
+               source="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000005/full/full/0/default.jpg"
+               corresp="https://imagines.manuscriptorium.com/loris/NKCR__-NKCR__22C000021DEC1DZU0B2-cs/IMG_MAIN_00000005"
+               url="resources/facsimiles/misc.dec-2.lib-1/nkp/misc.dec-2.lib-1.pb0001.jpg"
+               width="2402px"
+               height="3736px"
+               type="local"/>
+         </surface>
+      </facsimile>
+      <facsimile  corresp="https://api.onb.ac.at/iiif/presentation/v3/manifest/1066B32A"
+         n="ONB">
+         <surface xml:id="srf.onb.misc.dec-2.lib-1.pb0001_f" n="1*">
+            <graphic n="1066B32A/uk4nGb4kQJKJxrRw"
+               xml:id="grph.onl.onb.misc.dec-2.lib-1.pb0001_f"
+               url="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQJKJxrRw/full/max/0/default.jpg"
+               corresp="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQJKJxrRw"
+               width="2324px"
+               height="3692px"
+               type="online"/>
+            <graphic xml:id="grph.loc.onb.misc.dec-2.lib-1.pb0001_f"
+               source="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQJKJxrRw/full/max/0/default.jpg"
+               corresp="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQJKJxrRw"
+               url="resources/facsimiles/misc.dec-2.lib-1/onb/misc.dec-2.lib-1.pb0001_f.jpg"
+               width="2324px"
+               height="3692px"
+               type="local"/>
+         </surface>
+         <surface xml:id="srf.onb.misc.dec-2.lib-1.pb0001" n="1">
+            <graphic n="1066B32A/uk4nGb4kQnXDrN6u"
+               xml:id="grph.onl.onb.misc.dec-2.lib-1.pb0001"
+               url="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQnXDrN6u/full/max/0/default.jpg"
+               corresp="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQnXDrN6u"
+               width="2324px"
+               height="3736px"
+               type="online"/>
+            <graphic xml:id="grph.loc.onb.misc.dec-2.lib-1.pb0001"
+               source="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQnXDrN6u/full/max/0/default.jpg"
+               corresp="https://api.onb.ac.at/iiif/image/v3/1066B32A/uk4nGb4kQnXDrN6u"
+               url="resources/facsimiles/misc.dec-2.lib-1/onb/misc.dec-2.lib-1.pb0001.jpg"
+               width="2324px"
+               height="3736px"
+               type="local"/>
+         </surface>
+      </facsimile>
+      
+   </facsimile>
+   <text>
+      <body>
+         <p>Some text here.</p>
+      </body>
+   </text>
+</TEI>
