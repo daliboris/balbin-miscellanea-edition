@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lad:documents xmlns:lad="https://www.mzk.cz/ns/libri-augmentati/documents/1.0">
+   <lad:document author="Balbín, Bohuslav" title="Miscellanea" nickname="Miscellanea" language="cs" id="uuid:00000000-0000-0000-0000-000000000000" xmlns:lad="https://www.mzk.cz/ns/libri-augmentati/documents/1.0" xmlns:las="https://www.mzk.cz/ns/libri-augmentati/settings/1.0">
+      <lad:options page-resources="ALTO TEXT FOXML DC MODS IMAGE" base-url="https://api.kramerius.mzk.cz" api-version="7" system="Kramerius" document-resources="MODS DC FOXML" xmlns:lae="https://www.mzk.cz/ns/libri-augmentati/enrichment/1.0" xmlns:mods="http://www.loc.gov/mods/v3"
+         xmlns:err="http://www.w3.org/ns/xproc-error" xmlns:lap="https://www.mzk.cz/ns/libri-augmentati/processing/1.0" xmlns:lar="https://www.mzk.cz/ns/libri-augmentati/report/1.0" xmlns:laa="https://www.mzk.cz/ns/libri-augmentati/alto/1.0"
+         xmlns:lac="https://www.mzk.cz/ns/libri-augmentati/conversion/1.0" />
+      <api xml:id="api.kramerius.7" common-name="Kramerius" version="7" documentation="https://github.com/ceskaexpedice/kramerius/wiki/API-v7" xmlns="https://www.mzk.cz/ns/libri-augmentati/settings/1.0">
+         <resource type="api-info" level="site" method="get" url="/search/api/client/v7.0/info" />
+         <resource type="info" level="page document" method="get" url="/search/api/client/v7.0/items/{pid}/info" />
+         <resource type="ALTO" level="page" method="get" url="/search/api/client/v7.0/items/{pid}/ocr/alto" />
+         <resource type="TEXT" level="page" method="get" url="/search/api/client/v7.0/items/{pid}/ocr/text" />
+         <resource type="DC" level="page document" method="get" url="/search/api/client/v7.0/items/{pid}/metadata/dc" />
+         <resource type="MODS" level="page document" method="get" url="/search/api/client/v7.0/items/{pid}/metadata/mods" />
+         <resource type="FOXML" level="page document" method="get" url="/search/api/client/v7.0/items/{pid}/foxml" />
+         <resource type="IMAGE" level="page" method="get" url="/search/iiif/{pid}/full/max/0/default.jpg" />
+         <resource type="IMAGE-info" method="get" url="/search/api/client/v7.0/items/{pid}/image" />
+      </api>
+      <library code="mzk" sigla="BOA001" logo="https://api.registr.digitalniknihovna.cz/libraries/mzk/logo" xmlns="https://www.mzk.cz/ns/libri-augmentati/settings/1.0">
+         <institution>
+            <name xml:lang="cs">Moravská zemská knihovna v Brně</name>
+            <name xml:lang="en">Moravian Library in Brno</name>
+            <web>https://www.mzk.cz</web>
+            <address>
+               <street>Kounicova 65a</street>
+               <city>Brno</city>
+               <zip>601 87</zip>
+               <state>Česko</state>
+            </address>
+         </institution>
+         <api ref="#api.kramerius.7" version="7.0.29" url="https://api.kramerius.mzk.cz" client-url-pattern="https://www.digitalniknihovna.cz/mzk/view/{document-id}?page={page-id}" client-url-regex="https://www.digitalniknihovna.cz/mzk/view/uuid\:(.[^\?]*)">
+            <samples ref="#nespravny-postoj.mzk #jadro-otazky.mzk #secondary-schools" />
+         </api>
+      </library>
+      <lad:resource local-file-exists="true" name="mods.xml" local-path="../../_/entities/metadata/mods.xml" local-uri="file:///C:/temp/metadata/mods.xml" available="true" type="mods"
+         url="https://api.kramerius.mzk.cz/search/api/client/v7.0/items/uuid%3Ade87a0e0-643b-11ea-a744-005056827e51/metadata/mods" />
+      <lad:resource local-file-exists="true" name="dc.xml" local-path="../../_/entities/metadata/dc.xml" local-uri="file:///C:/temp/metadata/dc.xml" available="true" type="dc"
+         url="https://api.kramerius.mzk.cz/search/api/client/v7.0/items/uuid%3Ade87a0e0-643b-11ea-a744-005056827e51/metadata/dc" />
+      <lad:resource local-file-exists="true" name="foxml.xml" local-path="../../_/entities/metadata/foxml.xml" local-uri="file:///C:/temp/metadata/foxml.xml" available="true" type="foxml"
+         url="https://api.kramerius.mzk.cz/search/api/client/v7.0/items/uuid%3Ade87a0e0-643b-11ea-a744-005056827e51/foxml" />
+      <lad:resource local-uri="file:///C:/temp/metadata/text.txt" local-file-exists="true" local-path="../../_/entities/metadata/text.txt" name="text.txt" type="text" xmlns:c="http://www.w3.org/ns/xproc-step"
+         xmlns:latx="https://www.mzk.cz/ns/libri-augmentati/text/1.0" />
+      <lad:resource local-uri="file:///C:/temp/metadata/alto.xml" local-file-exists="true" local-path="../../_/entities/metadata/alto.xml" name="alto.xml" type="alto"
+         xmlns:lar="https://www.mzk.cz/ns/libri-augmentati/report/1.0" xmlns:laa="https://www.mzk.cz/ns/libri-augmentati/alto/1.0" />
+      <lad:pages>
+         <lad:page order="1" id="uuid:73648039-1b21-4921-9b08-13161ae6d239" title="noble-houses" type="TitlePage">
+            <lad:resource local-uri="file:///V:/Projekty/Github/Daliboris/balbin-miscellanea/local/edition/text/output/open-refine/noble-houses.txt" local-file-exists="true" local-path="../../../local/edition/text/output/open-refine/noble-houses.txt" name="noble-houses.txt" type="text" order="1" />
+         </lad:page>
+         <lad:page order="2" id="uuid:2d666ced-fea9-4823-ac8e-b26641da6e35" title="persons" type="NormalPage">
+            <lad:resource local-uri="file:///V:/Projekty/Github/Daliboris/balbin-miscellanea/local/edition/text/output/open-refine/persons.txt" local-file-exists="true" local-path="../../../local/edition/text/output/open-refine/persons.txt" name="persons.txt" type="text" order="2" />
+         </lad:page>
+         <lad:page order="3" id="uuid:5f552dd5-9d36-4b15-8fc9-056ed06678f4" title="places" type="NormalPage">
+            <lad:resource local-uri="file:///V:/Projekty/Github/Daliboris/balbin-miscellanea/local/edition/text/output/open-refine/places.txt" local-file-exists="true" local-path="../../../local/edition/text/output/open-refine/places.txt" name="places.txt" type="text" order="3" />
+         </lad:page>
+         <lad:page order="4" id="uuid:5f552dd5-9d36-4b15-8fc9-056ed06678f5" title="organizations" type="NormalPage">
+            <lad:resource local-uri="file:///V:/Projekty/Github/Daliboris/balbin-miscellanea/local/edition/text/output/open-refine/organizations.txt" local-file-exists="true" local-path="../../../local/edition/text/output/open-refine/organizations.txt" name="organizations.txt" type="text" order="4" />
+         </lad:page>
+      </lad:pages>
+   </lad:document>
+</lad:documents>
