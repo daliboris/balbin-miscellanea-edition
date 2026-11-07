@@ -53,6 +53,14 @@
   <tei:head level="3"><xsl:apply-templates /></tei:head>
  </xsl:template>
  
+ <xsl:template match="Mininadpis">
+  <tei:head level="3"><xsl:apply-templates /></tei:head>
+ </xsl:template>
+ 
+ <xsl:template match="Citat">
+  <tei:quote><xsl:apply-templates /></tei:quote>
+ </xsl:template>
+ 
  <xsl:template match="Normální[matches(normalize-space(.), $page-regex)]" priority="2">
   <xsl:variable name="n" select="analyze-string(normalize-space(.), $page-regex)/*/fn:group[1]"/>
   <tei:pb n="{$n}" facs="resources/images/{fn:lower-case($document-id)}/{fn:format-integer($n, '00000000')}.jpg"/>
@@ -127,7 +135,7 @@
 
  <xsl:template match="comment-range[@type='end']">
   <xsl:variable name="id" select="bxf:get-comment-id(@id)"/>
-  <tei:app xml:id="{$id}" from="{$id || '-start'}">
+  <tei:app xml:id="{$id}" from="#{$id || '-start'}">
    <xsl:apply-templates select="key('get-comment', @id)" mode="comment" />
   </tei:app>
  </xsl:template>
@@ -141,11 +149,11 @@
  </xsl:template>
  <xsl:template match="annotation-reference" />
 
- <xsl:template match="text[@italic]">
+ <xsl:template match="text[@italic] | kurziva">
   <tei:hi rendition="italic"><xsl:apply-templates /></tei:hi>
  </xsl:template>
  
- <xsl:template match="text[@bold]">
+ <xsl:template match="text[@bold] | tucne">
   <tei:hi rendition="bold"><xsl:apply-templates /></tei:hi>
  </xsl:template>
  

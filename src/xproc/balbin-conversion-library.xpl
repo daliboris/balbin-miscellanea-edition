@@ -3,6 +3,7 @@
  xmlns:bcl="https://www.daliboris.cz/ns/xproc/balbin/conversion"
  xmlns:dxd="https://www.daliboris.cz/ns/xproc/docx"
  xmlns:xlog="https://www.daliboris.cz/ns/xproc/logging/1.0"
+ xmlns:xtxt="https://www.daliboris.cz/ns/xproc/text/1.0"
  xmlns:dxfs="https://www.daliboris.cz/ns/xproc/file-system"
  xmlns:fs="https://www.daliboris.cz/ns/file-system"
  xmlns:tei = "http://www.tei-c.org/ns/1.0" 
@@ -10,6 +11,7 @@
  version="3.0">
 
  <p:import href="../includes/docx-xpc-lib/src/xproc/docx-xpc-lib.xpl" />
+ <p:import href="../includes/text-xpc-lib/src/xproc/text-xpc-lib.xpl" />
  <p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
  <p:import href="../includes/file-system-xpc-lib/src/xproc/file-system-xpc-lib.xpl" />
 
@@ -46,15 +48,25 @@
   
   <!-- VARIABLES -->
   <p:variable name="debug" select="$debug-path || '' ne ''" />
+  <p:variable name="debug-output-directory" select="concat($debug-path, '/docx-to-xml')" />
+  
+  <dxfs:document-file-info name="info" />
+  <p:variable name="file-stem" select="/fs:file/@stem" pipe="report@info" />
+  
   <dxd:docx-to-xml revisions="accept" keep-direct-formatting="true" clean-markup="true" debug-path="{$debug-path}" base-uri="{$base-uri}"/>
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="1" />
   
   <p:xslt>
    <p:with-input port="stylesheet" href="../xslt/xml-fix-element-names.xsl" />
   </p:xslt>
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="5" />
+  
+  <xtxt:replace-non-break-space />
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="10" />
   
  </p:declare-step>
  
- <p:declare-step type="bcl:translation-xml-to-tei">
+ <p:declare-step type="bcl:translation-xml-to-tei" name="translating-xml-to-tei">
   <p:documentation></p:documentation>
   
   <!-- INTPUT PORTS -->
@@ -67,15 +79,29 @@
   <p:option name="debug-path" select="()" as="xs:string?" />
   <p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
   
+  <p:option name="starting-chapter" as="xs:integer" select="0" />
+  
   <!-- VARIABLES -->
   <p:variable name="debug" select="$debug-path || '' ne ''" />
   <p:variable name="debug-path-uri" select="resolve-uri($debug-path, $base-uri)" />
   <p:variable name="debug-output-directory" select="concat($debug-path, '/translation-xml-to-tei')" />
   
   <dxfs:document-file-info name="info" />
-  <p:variable name="file-stem" select="/fs:file/@stem" pipe="report@info" />
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="document-file-info.xml" debug="{$debug}" step="0">
+   <p:with-input port="source" pipe="report@info" />
+  </xlog:store>
+  <p:variable name="file-stem" select="if(/fs:file/@parent-directory-name = 'Temp') 
+   then tokenize($debug-path, '/')[.][last()] 
+   else /fs:file/@stem" pipe="report@info" />
   
-  <p:identity message="debug-path: {$debug-path}; debug-output-directory: {$debug-output-directory}" />
+  <p:identity message="debug-path: {$debug-path}" />
+  <p:identity message="debug-output-directory: {$debug-output-directory}" />
+  <p:identity message="file-stem: {$file-stem}" />
+  
+  <p:identity>
+   <p:with-input pipe="source@translating-xml-to-tei" />
+  </p:identity>
+  
   <p:xslt>
    <p:with-input port="stylesheet" href="../xslt/translation-xml-to-tei.xsl" />
    <p:with-option name="parameters" select="map {'document-id' : 'miscellanea-decas-2.liber-1' }" />
@@ -216,14 +242,28 @@
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="90" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-xml-id.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/tei-merge-following-entities.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="95" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-fix-xml-space.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/tei-identify-additions.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="100" />
+  
+  <p:xslt>
+   <p:with-input port="stylesheet" href="../xslt/tei-add-xml-id.xsl" />
+   <p:with-option name="parameters" select="map {
+    'starting-chapter' : $starting-chapter 
+    }" 
+   />
+  </p:xslt>
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="105" />
+  
+  <p:xslt>
+   <p:with-input port="stylesheet" href="../xslt/tei-fix-xml-space.xsl" />
+  </p:xslt>
+  <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="110" />
   
   
  </p:declare-step>
@@ -331,9 +371,11 @@
   <p:option name="debug-path" as="xs:string?" select="()" />
   <p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
   
-  <p:option name="base-url" as="xs:anyURI?" select="()"/>
+  <p:option name="web-app-url" as="xs:anyURI?" select="()"/>
   <p:option name="output-directory" as="xs:string?" select="()" />
   <p:option name="file-name" as="xs:string?" select="()" />
+  <p:option name="id" as="xs:string?" select="()" />
+  <p:option name="chapters" as="xs:string?" select="()" />
   <p:option name="target-format" as="xs:string*"  
     values="('tei-publisher', 'annotation', 'jinn-tap', 'open-refine', 'plain-text')" 
     select="()"/>
@@ -362,7 +404,7 @@
   </p:if>
   
   <p:if test="empty($target-format) or $target-format = ('open-refine')">
-   <bcl:for-open-refine base-url="{$base-url}" file-name="{$file-name}">
+   <bcl:for-open-refine web-app-url="{$web-app-url}" file-name="{$file-name}">
     <p:with-input port="source" pipe="source@changing-format" />
    </bcl:for-open-refine>
    <p:identity name="items" />
@@ -377,7 +419,7 @@
      <p:with-input port="stylesheet" href="../xslt/open-refine/tei-get-entity-list.xsl" />
      <p:with-option name="parameters" select="map {'entity' : $type }" />
     </p:xslt>
-    <xlog:store output-directory="{$output-directory}/open-refine" base-uri="{$base-uri}" file-name="{$type}.txt" debug="{exists($output-directory)}"/>
+    <xlog:store output-directory="{$output-directory}/open-refine/{$chapters}" base-uri="{$base-uri}" file-name="{$type}.txt" debug="{exists($output-directory)}"/>
    </p:for-each>
    <p:identity>
     <p:with-input pipe="result@items" />
@@ -510,7 +552,7 @@
   <!-- OPTIONS -->
   <p:option name="debug-path" as="xs:string?" select="()" />
   <p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
-  <p:option name="base-url" as="xs:anyURI" select="()"/>
+  <p:option name="web-app-url" as="xs:anyURI" select="()"/>
   <p:option name="file-name" as="xs:string" select="()"/>
   
   <!-- VARIABLES -->
@@ -521,7 +563,7 @@
   <p:xslt>
    <p:with-input port="stylesheet" href="../xslt/tei-to-open-refine.xsl" />
    <p:with-option name="parameters" select="map {
-    'base-url' : $base-url,
+    'base-url' : $web-app-url,
     'file-name' : $file-name
     }" />
   

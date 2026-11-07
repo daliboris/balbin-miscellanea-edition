@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:tei="http://www.tei-c.org/ns/1.0">
+ <p>
+  <item type="text">text 1</item>
+  <item type="text">text 2</item>
+  <item type="number">1</item>
+  <item type="text">text 3</item>
+  <item type="number">2</item>
+  <item type="number">3</item>
+  <item type="text">text 4</item>
+  <item>mixed</item>
+  <item type="number">4</item>
+  <item type="text">text 5</item>
+ </p>
+ <tei:p>
+  <tei:placeName>Prague</tei:placeName>
+  <tei:placeName>
+   <tei:orgName>Caslte</tei:orgName>
+  </tei:placeName>
+  <tei:placeName>London</tei:placeName>
+  <tei:placeName>
+   <tei:orgName>Bridge</tei:orgName>
+  </tei:placeName>
+ </tei:p>
+ <tei:p>
+  <tei:orgName>UN</tei:orgName>
+  <tei:placeName>Prague</tei:placeName>
+  <tei:placeName>
+   <tei:orgName>Caslte</tei:orgName>
+  </tei:placeName>
+  <tei:app><tei:note><tei:p /></tei:note></tei:app>
+  <tei:placeName>London</tei:placeName>
+  <tei:placeName>
+   <tei:orgName>Bridge</tei:orgName>
+  </tei:placeName>
+  <tei:orgName>NATO</tei:orgName>
+ </tei:p>
+ <tei:p rendition="both">
+  <tei:seg xml:space="preserve">V. </tei:seg>
+  <tei:anchor xml:id="comment-004-start"/>
+  <tei:seg>Jestliže </tei:seg>
+  <tei:app xml:id="comment-004"
+   from="#comment-004-start">
+   <tei:note>
+    <tei:seg>Tato věta vedlejší nemá k sobě hlavní?</tei:seg>
+   </tei:note>
+  </tei:app>
+  <tei:seg xml:space="preserve">si šlechtictví získali slavnými a hrdinskými skutky, jako </tei:seg>
+  <tei:persName type="noble">Berkové</tei:persName>
+  <tei:note place="margin"
+   type="label">Původ znaků je třeba sledovat <supplied xmlns="http://www.tei-c.org/ns/1.0">i</supplied> na erbech.</tei:note>
+  <tei:seg xml:space="preserve"> na </tei:seg>
+  <tei:placeName>Teslině </tei:placeName>
+  <tei:seg>(</tei:seg>
+  <tei:hi rendition="italic">ad Teslinum</tei:hi>
+  <tei:seg xml:space="preserve">) od knížete </tei:seg>
+  <tei:persName type="person">Jaromíra</tei:persName>
+  <tei:seg xml:space="preserve">, přivázaného k dubu, kterého lovec </tei:seg>
+  <tei:persName type="person">Hovora </tei:persName>
+  <tei:seg>zachránil před smrtí lstí</tei:seg>
+  <tei:note>
+   <tei:p rendition="both">
+    <tei:label>Pozn. překl. ZŽ: </tei:label>
+    <tei:seg>Lokalita </tei:seg>
+    <tei:hi rendition="italic">ad Teslinum </tei:hi>
+    <tei:seg>je nejasná. Podle Kosmovy kroniky se kníže Jaromír roku 1003 vydal na lov do lesů na Velízi, kam byl vylákán Vršovci, pohany, kteří se nebyli ochotni smířit s nadvládou křesťanského knížete. V lesích na Velízi skupina Vršovců Jaromíra obklíčila, svlékla a spoutala. Nejprve ho připoutali k zemi a bavili se skákáním přes knížete na koni. Následně jej přivázali ke stromu a stříleli po něm šípy. Jaromír se modlil k sv. Janu Křtiteli a šípy mu jako zázrakem neublížily. Mezi tím přivedl věrný myslivec Hovora (v Kosmově kronice </tei:seg>
+    <tei:hi rendition="italic">Dowora</tei:hi>
+    <tei:seg>) Jaromírovu loveckou družinu, která knížete zachránila. Polomrtvého a poštípaného včelami jej převezli na Vyšehrad. Kníže Jaromír za odměnu Hovoru povýšil do šlechtického stavu, daroval mu dvůr Zbečno a k němu náležící lesy.</tei:seg>
+   </tei:p>
+  </tei:note>
+  <tei:seg xml:space="preserve">, jako </tei:seg>
+  <tei:persName type="noble">Valdštejnové </tei:persName>
+  <supplied xmlns="http://www.tei-c.org/ns/1.0">získali</supplied>
+  <seg xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0"> lva do znaku ve </seg>
+  <tei:placeName>Svaté zemi</tei:placeName>
+  <tei:seg>, když se stali bratry ve zbrani, jak tomu dávní říkávali, spolu s </tei:seg>
+  <tei:persName type="noble">brunšvickými vévody </tei:persName>
+  <tei:seg xml:space="preserve">atd., jako si </tei:seg>
+  <tei:persName type="noble">Kolovratové </tei:persName>
+  <tei:seg xml:space="preserve">přinesli polského orla, jemuž vložil na hlavu zlatou korunu </tei:seg>
+  <tei:persName type="person">Karel IV.</tei:persName>
+  <tei:seg xml:space="preserve">, jako </tei:seg>
+  <tei:persName type="noble">Budovcové</tei:persName>
+  <tei:seg>, kteří v </tei:seg>
+  <tei:placeName>Uhrách</tei:placeName>
+  <tei:seg xml:space="preserve">, když šik </tei:seg>
+  <tei:persName type="noble">Čechů </tei:persName>
+  <tei:seg xml:space="preserve">strachem kolísal, obnovili boj a získali pro svůj národ vítězství; tím si do štítu přinesli tři krvavé pruhy od tří odťatých prstů, které se přenesly na jejich oděv. Tyto přeslavné skutky budou vyprávěny ve </tei:seg>
+  <tei:hi rendition="italic">Stemmatografii</tei:hi>
+  <tei:seg>. Činy našich mužů v </tei:seg>
+  <tei:placeName>Prusku</tei:placeName>
+  <tei:seg xml:space="preserve">, </tei:seg>
+  <tei:placeName>Polsku</tei:placeName>
+  <tei:seg xml:space="preserve">, </tei:seg>
+  <tei:placeName>Francii </tei:placeName>
+  <tei:seg xml:space="preserve">a </tei:seg>
+  <tei:placeName>Itálii </tei:placeName>
+  <tei:seg xml:space="preserve">jsem již částečně vyprávěl v VIII. knize I. dekady </tei:seg>
+  <tei:hi rendition="italic">Miscellaneí</tei:hi>
+  <tei:seg xml:space="preserve">. Naše šlechta byla značnou měrou rozmnožena u </tei:seg>
+  <tei:placeName>Milána </tei:placeName>
+  <tei:seg xml:space="preserve">za </tei:seg>
+  <tei:persName type="person">Fridricha Barbarossy</tei:persName>
+  <tei:seg xml:space="preserve">, když dostala od císaře nové erby; jejich jména si přečteš u </tei:seg>
+  <tei:persName type="person">Hájka</tei:persName>
+  <tei:seg>.</tei:seg>
+  <tei:note>
+   <tei:p rendition="both">
+    <tei:label>Cit.: </tei:label>
+    <tei:bibl resp="#bb">
+     <tei:seg>Hag. 1159.</tei:seg>
+    </tei:bibl>
+   </tei:p>
+  </tei:note>
+ </tei:p>
+</root>

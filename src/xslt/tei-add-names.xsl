@@ -68,10 +68,30 @@
   </tei:orgName>-->
  </xsl:template>
  
+ <!-- darkGreen = placeName + orgName -->
+ <xsl:template match="tei:hi[contains-token(@rendition, 'darkGreen')]">
+  <xsl:call-template name="add-name-element">
+   <xsl:with-param name="highlight" select="'darkGreen'" />
+   <xsl:with-param name="element-name" select="'placeName'" />
+   <xsl:with-param name="child-element-name" select="'orgName'" />
+  </xsl:call-template>
+ </xsl:template>
+ 
+ <xsl:template match="tei:hi[contains-token(@rendition, 'darkCyan')]">
+  <xsl:call-template name="add-name-element">
+   <xsl:with-param name="highlight" select="'darkCyan'" />
+   <xsl:with-param name="element-name" select="'persName'" />
+   <xsl:with-param name="type" select="'noble'" />
+   <xsl:with-param name="child-element-name" select="'orgName'" />
+  </xsl:call-template>
+ </xsl:template>
+ 
  <xsl:template name="add-name-element">
   <xsl:param name="highlight" as="xs:string" />
   <xsl:param name="element-name" as="xs:string" />
   <xsl:param name="type" as="xs:string?" />
+  <xsl:param name="child-element-name" as="xs:string?" />
+
   <xsl:variable name="rendition" select="tokenize(@rendition)[. != $highlight]"/>
   <xsl:element name="tei:{$element-name}" namespace="http://www.tei-c.org/ns/1.0">
    <xsl:if test="exists($rendition)">
@@ -80,7 +100,20 @@
    <xsl:if test="exists($type)">
     <xsl:attribute name="type" select="$type" />
    </xsl:if>
-   <xsl:apply-templates />
+   
+   <xsl:choose>
+    <xsl:when test="exists($child-element-name)">
+     <xsl:call-template name="add-name-element">
+      <xsl:with-param name="highlight" select="$highlight" />
+      <xsl:with-param name="element-name" select="$child-element-name" />
+     </xsl:call-template>
+    </xsl:when>
+    <xsl:otherwise>
+     <xsl:apply-templates />
+    </xsl:otherwise>
+   </xsl:choose>
+   
+   
   </xsl:element>
   
  </xsl:template>

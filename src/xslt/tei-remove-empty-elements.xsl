@@ -20,7 +20,7 @@
  
  <xsl:template match="*[not(node())]" />
  
- <xsl:template match="tei:pb | tei:lb" priority="2">
+ <xsl:template match="tei:pb | tei:lb  | tei:anchor[starts-with(@xml:id, 'comment-')]   " priority="2">
   <xsl:copy-of select="." />
  </xsl:template>
  

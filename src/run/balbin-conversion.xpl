@@ -36,14 +36,24 @@
 				<xhtml:p>Dokument DOCX, který se má transformovat,</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
-		<!--		  	<p:document href="../../../local/edition/text/input/docx/ALL_MM_II_1_2025_0616.docx" />-->
-  	<p:document href="../../../local/edition/text/input/docx/08-15_nekorr_MM_II_1_2025_listopad_2025.docx" />
+<!--				<p:document href="../../../local/edition/text/input/docx/ALL_MM_II_1_2025_0616.docx" />-->
+<!--				<p:document href="../../../local/edition/text/input/docx/ALL_nekorr_MM_II_1_kap_8-15_2026_opr_kap_8-10.docx" />-->
+<!--  	<p:document href="../../../local/edition/text/input/docx/08-15_nekorr_MM_II_1_2025_listopad_2025.docx" />-->
+<!--  	<p:document href="../../../local/edition/text/input/docx/ALL_nekorr_MM_II_1_kap_8-15_2026_opr_kap_08-10.docx" />-->
+<!--  	<p:document href="../../../local/edition/text/input/docx/openrefine/08-15.docx" />-->
+<!--		  	<p:document href="../../../local/edition/text/input/docx/openrefine/08-10.docx" />-->
+<!--		<p:document href="../../../local/edition/text/input/docx/MM_II_1_kap_16-19_2026_0515_anotat_barvy.docx" />-->
+<!--		<p:document href="../../../local/edition/text/input/docx/MM_II_1_kap_17-19_anot_barvy_new_2026_0529.docx" />-->
+	 <p:document href="../../../local/edition/text/input/docx/MM_II_00-19_po_korr_2026_1106.docx" />
   </p:input>
 	
 	<p:output port="result" primary="true"/>
 	
 	<p:option name="debug-path" select="'../../_/debug'" as="xs:string?" />
 	<p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
+	
+	<p:option name="web-app-url" as="xs:anyURI?" select="'https://balbin.nacr.cz/exist/apps/balbin'"/>
+	
 	
 	<!-- INNER PIPELINE -->
 	<p:declare-step type="bcl:convert-directory">
@@ -68,12 +78,15 @@
 		<p:option name="debug-path" select="()" as="xs:string?" />
 		<p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
 		<p:option name="input-directory" as="xs:string" required="true" />		
-		<p:option name="output-directory" as="xs:string" required="true" />		
+		<p:option name="output-directory" as="xs:string" required="true" />	
 		<p:option name="reusult-file-name" as="xs:string?" required="true" />		
-		<p:option name="file-filter" as="xs:string?" select="()" />		
+		<p:option name="web-app-url" as="xs:anyURI?" select="()"/>
+		<p:option name="file-filter" as="xs:string?" select="()" />
+		<p:option name="starting-chapter" as="xs:integer" select="0" />
 		<p:option name="target-format" as="xs:string*" select="('tei-publisher', 'annotation', 'jinn-tap', 'open-refine')" values="('tei-publisher', 'annotation', 'jinn-tap', 'open-refine')" />
 
 		<p:option name="id" as="xs:string" required="true" />		
+		<p:option name="chapters" as="xs:string" required="true" />		
 		<p:option name="subtitle" as="xs:string" required="true" />		
 		
 		<!-- VARIABLES -->
@@ -95,9 +108,12 @@
 
 			<bcl:docx-to-xml debug-path="{$debug-path}" base-uri="{$base-uri}" />
 			<xlog:store output-directory="{$debug-path-uri}/{$file/@stem}/ooxml" file-name="{$file/@stem}.xml" debug="{$debug}"/>
-			
+		 <p:store href="{replace(base-uri(/), '(^.*)(/.[^/]*\.*)', '$1')}{$file/@stem}.xml" />
+		 
+		 <p:identity message="   |:- after bcl:docx-to-xml: {base-uri(/)}  -:|" />
+		 
 			<p:identity message="...translation: {$debug-path || '/' || $file/@stem}" />
-			<bcl:translation-xml-to-tei debug-path="{if(empty($debug-path)) then $debug-path else $debug-path || '/' || $file/@stem}" base-uri="{$base-uri}" />
+			<bcl:translation-xml-to-tei starting-chapter="{$starting-chapter}" debug-path="{if(empty($debug-path)) then $debug-path else $debug-path || '/' || $file/@stem}" base-uri="{$base-uri}" />
 			<xlog:store output-directory="{$debug-path-uri}/{$file/@stem}/tei" file-name="{$file/@stem}.xml" debug="{$debug}"/>
 			
 			<xlog:store output-directory="{$output-directory-uri}" file-name="{$file/@stem}.xml" debug="true"/>
@@ -118,7 +134,14 @@
 		</p:if>
 		
 		
-		<bcl:change-format output-directory="{$output-directory}" debug-path="{$debug-path}" base-uri="{$base-uri}" file-name="{$reusult-file-name}">
+		<bcl:change-format 
+			output-directory="{$output-directory}" 
+			chapters="{$chapters}" id="{$id}" 
+			file-name="{$reusult-file-name}"
+			web-app-url="{$web-app-url}"
+			debug-path="{$debug-path}" 
+			base-uri="{$base-uri}" 
+			>
 			<p:with-option name="target-format" select="$target-format" />
 		</bcl:change-format>
 		
@@ -176,12 +199,64 @@
 		
 	</p:declare-step>
 	
+<!-- MM_II_0-19_po_korr_2026_1106 -->
 	<p:variable name="input-file-name" select="base-uri(/)" />
-	<p:variable name="output-file-name" select="if(contains($input-file-name, '08-15')) then 'miscellanea-decas-ii-liber-i-08-15.xml' else 'miscellanea-decas-ii-liber-i-00-07.xml'" />
-	<p:variable name="input-file-filter" select="if(contains($input-file-name, '08-15')) then '^\d+-\d+_.[^%\s]*\.*' else '^ALL_\.*\.*'" />
-	<p:variable name="id" select="if(contains($input-file-name, '08-15')) then 'miscellanea-decas-ii-liber-i-08-15' else 'miscellanea-decas-ii-liber-i-00-07'" />
-	<p:variable name="subtitle" select="if(contains($input-file-name, '08-15')) then 'Kapitoly VIII až XV' else 'Kapitoly I až VII'" />
-	
+	<p:variable name="key" select="if(contains($input-file-name, '8-10')) 
+				then '08-10' 
+		else if(contains($input-file-name, '08-15')) 
+				then '08-15' 
+		else if(contains($input-file-name, '00-19')) 
+				then '00-19' 
+		else if(contains($input-file-name, '16-19')) 
+				then '16-19' 
+				else if(contains($input-file-name, '17-19')) 
+				then '17-19' 
+		else '00-07'" />
+	<p:variable name="params" select="map {'08-10': 
+			map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-08-10.xml',
+			'input-file-filter' : '08-10.*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-08-10',
+			'subtitle' : 'Kapitoly VIII až X',
+			'starting-chapter' : 8
+			},
+			'08-15' : map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-08-15.xml',
+			'input-file-filter' : '^.*08-15(_.)?[^%\s]*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-08-15',
+			'subtitle' : 'Kapitoly VIII až XV',
+			'starting-chapter' : 8
+			},
+			'17-19' : map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-17-19.xml',
+			'input-file-filter' : '^.*17-19(_.)?[^%\s]*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-17-19',
+			'subtitle' : 'Kapitoly XVII až XIX',
+			'starting-chapter' : 17
+			},
+			'16-19' : map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-16-19.xml',
+			'input-file-filter' : '^.*16-19(_.)?[^%\s]*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-16-19',
+			'subtitle' : 'Kapitoly XVI až XIX',
+			'starting-chapter' : 16
+			},
+			'00-07' : map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-00-07.xml',
+			'input-file-filter' : '^ALL_\.*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-00-07',
+			'subtitle' : 'Kapitoly I až VII',
+			'starting-chapter' : 0
+			},
+			'00-19' : map {
+			'output-file-name' : 'miscellanea-decas-ii-liber-i-00-19.xml',
+			'input-file-filter' : '^.*00-19(_.)?[^%\s]*\.*',
+			'id' : 'miscellanea-decas-ii-liber-i-00-19',
+			'subtitle' : 'Předmluva, kapitoly I až XIX',
+			'starting-chapter' : 0
+			}
+		}" />
+
 	<bcl:convert-source output-directory="../../_/debug"  p:use-when="false()" />
 	
 	<bcl:convert-directory p:use-when="false()" 
@@ -189,6 +264,7 @@
 		input-directory="../../../local/edition/text/input/docx" 
 		output-directory="../../../local/edition/text/output"
 		reusult-file-name="miscellanea-decas-ii-liber-i-00-07.xml"
+		web-app-url="{$web-app-url}"
 		debug-path="{$debug-path}" base-uri="{$base-uri}">
 		<p:with-option name="target-format" select="('tei-publisher', 'jinn-tap', 'open-refine')"></p:with-option>
 	</bcl:convert-directory>
@@ -198,17 +274,22 @@
 		input-directory="../../../local/edition/text/input/docx" 
 		output-directory="../../../local/edition/text/output"
 		reusult-file-name="miscellanea-decas-ii-liber-i-08-15.xml"
+		web-app-url="{$web-app-url}"
 		debug-path="{$debug-path}" base-uri="{$base-uri}">
 		<p:with-option name="target-format" select="('tei-publisher', 'jinn-tap', 'open-refine')"></p:with-option>
 	</bcl:convert-directory>
 	
+	<p:identity message="{$key}&#xa;{$params($key)?id}&#xa;{$params($key)?input-file-filter}&#xa;{$params($key)?output-file-name}&#xa;{$params($key)?subtitle}" />
+	
 	<bcl:convert-directory p:use-when="true()" 
-		file-filter="{$input-file-filter}"
+		file-filter="{$params($key)?input-file-filter}"
 		input-directory="../../../local/edition/text/input/docx" 
 		output-directory="../../../local/edition/text/output"
-		reusult-file-name="{$output-file-name}"
-		id="{$id}"
-		subtitle="{$subtitle}"
+		reusult-file-name="{$params($key)?output-file-name}"
+		id="{$params($key)?id}" chapters="{$key}"
+		starting-chapter="{$params($key)?starting-chapter}"
+		subtitle="{$params($key)?subtitle}"
+		web-app-url="{$web-app-url}"
 		debug-path="{$debug-path}" base-uri="{$base-uri}">
 		<p:documentation>
 			<xhtml:section xml:lang="en">
