@@ -1,0 +1,89 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Digital edition of Bohuslav Balbín, *Miscellanea historica Regni Bohemiae*, Decas II, Liber I/II (GAČR project
+GA24-10417S). The repository holds only the **processing code**: XProc 3.0 pipelines, XSLT 3.0 stylesheets and a
+few XQuery 3.1 scripts that turn the Czech translation (Word DOCX, one file per range of chapters) into TEI and
+into data for entity annotation (OpenRefine, UDPipe/NameTag, Wikidata). There is no build system, linter or test
+runner.
+
+## Layout outside the repository
+
+Pipelines read and write via relative paths that leave the repo:
+
+- `../local/edition/...` (sibling of this repo, not versioned) – input DOCX (`text/input/docx`), outputs
+  (`text/output/{tei,jinn-tap,open-refine,annotation}`), entity data (`entities/...`). The full directory map
+  and the manual workflow are in `src/run/local.README.md` (Czech) – read it before running anything.
+- `../balbin-miscellanea-edition.xpr` – oXygen project; sibling repos `balbin-miscellanea-web-app`,
+  `-web-data` hold the published TEI Publisher app (`https://balbin.nacr.cz/exist/apps/balbin`).
+- `_/debug/` (git-ignored) – intermediate results; the default `debug-path` of the run pipelines.
+
+## Running
+
+Pipelines are run with **MorganaXProc-IIIse** (Saxon 13 connectors). `src/run/config.xml` is a project Morgana
+config (Saxon 13, media types for `.rels` and `.ixml`); pass it as the *first* argument (`-config=config.xml`)
+if needed, otherwise the machine-wide config applies. The existing `.cmd` launchers run from `src/run/`:
+
+```powershell
+cd src/run
+Morgana -config=config.xml balbin-conversion.xpl
+Morgana balbin-facsimiles.xpl -input:source=../data/facsimiles.xml -option:output-directory=../../../local/edition -option:debug-path=../../_/debug
+```
+
+Most run pipelines are **configured by editing the file**, not by command-line options: the `source` port's
+`p:document` (commented-out alternatives are kept as history), options such as `chapters`, and which call is
+active via `p:use-when="true()|false()"` on the top-level step invocations. Adding a new chapter range to
+`balbin-conversion.xpl` means extending both the `$key` `if … else if` chain and the `$params` map.
+
+Regenerate pipeline documentation (`doc/README.{md,html,xml}`, generated – don't edit by hand) with
+`doc/documentation.xpl` (uses `xdoc-xpc-lib`).
+
+## Architecture
+
+- `src/run/*.xpl` – entry pipelines (one per workflow stage), with inner `p:declare-step`s specific to that stage:
+  - `balbin-conversion.xpl` – DOCX → TEI → derived formats (main stage).
+  - `balbin-entities.xpl` – morphological analysis of entities via UDPipe (from `libri-augmentati`).
+  - `local.open-refine.xpl`, `balbin-openrefine.xpl` – prepare/pair entity data for OpenRefine, incl. pairing
+    entities before and after editorial changes.
+  - `balbin-openrefine-to-tei.xpl` – OpenRefine JSON export → Wikidata download → TEI registers, insertion of
+    `@key`s into the edition.
+  - `balbin-facsimiles.xpl`, `balbin-resources.xpl`, `get-images-from-*.cmd` – page images / IIIF.
+- `src/xproc/*.xpl` – step libraries. Namespace prefixes: `bcl` conversion
+  (`balbin-conversion-library.xpl`), `bne` Wikidata (`balbin-wikidata.xpl`), `br` resources, `bcm` materials.
+- `bcl:translation-xml-to-tei` is the core: a linear chain of ~25 `p:xslt` steps (`src/xslt/tei-*.xsl`), each
+  followed by `xlog:store … step="N"` that dumps the intermediate document into the debug directory when
+  `debug-path` is set. Order matters; when adding a transformation, insert it into this chain with its own
+  step number.
+- Flow in `bcl:convert-directory`: list DOCX matching `file-filter` → per file `bcl:docx-to-xml`
+  (`docx-xpc-lib`) → `bcl:translation-xml-to-tei` → `bcl:merge-chapters` (adds `<facsimile>` from
+  `src/data/facsimiles.xml`) → `bcl:change-format` fans out by `target-format`
+  (`tei-publisher`, `jinn-tap`, `annotation`, `open-refine`, `plain-text`).
+- Entity types used throughout the OpenRefine/Wikidata stages: `noble-houses`, `persons`, `places`,
+  `organizations`.
+- `src/xslt/` subfolders mirror the stages (`open-refine/`, `wikidata/`, `merge/`, `materials/`, `resources/`,
+  `common/`); `_open-refine-columns.xsl` is an included module, not a standalone stylesheet.
+- `src/xquery/` – standalone XQuery scripts with external variables defaulting to files in `../local`.
+- `src/python/compare_docx_tei.py` (launchers `src/run/check-conversion.{ps1,sh}`) – regression check of the
+  DOCX → TEI conversion: compares the wording of the source DOCX and the TEI output (standard library only);
+  see `docs/conversion-check.md`.
+- `src/data/` – project inputs (facsimile list, NLP config); `src/etalon/` – reference outputs; `src/tests/` –
+  ad-hoc inputs for reproducing issues (no automated suite).
+- `docs/` – `conversion-check.md`, `changes.md` (behaviour changes), `gotchas.md` (pitfalls, e.g. DOCX vs. TEI
+  note numbering); each with a Czech `.cz.md` translation.
+
+## Submodules (`src/includes/`)
+
+Own XProc libraries `log-xpc-lib` (`xlog:store`), `docx-xpc-lib`, `file-system-xpc-lib`, `text-xpc-lib`,
+`xdoc-xpc-lib`, plus `libri-augmentati` (Moravian Library; UDPipe/NameTag/TEI steps). After cloning run
+`git submodule update --init`. Change them in their own repositories, not here.
+
+## Conventions
+
+- Pipeline and step documentation is bilingual XHTML in `p:documentation`: `<xhtml:section xml:lang="en">`
+  then `xml:lang="cs"`; many English sections are still empty.
+- Each step has `debug-path` (`xs:string?`) and `base-uri` (`static-base-uri()`) options, passed down to
+  callees; `$debug` is `$debug-path || '' ne ''`.
+- Text files in the working tree are LF; git converts them to CRLF (`core.autocrlf`).
