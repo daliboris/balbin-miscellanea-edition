@@ -16,9 +16,10 @@
 	<p:import href="../includes/libri-augmentati/src/xproc/tei.xpl" />
 	
 	<p:documentation>
-		<xhtml:section>
-			<xhtml:h2></xhtml:h2>
-			<xhtml:p></xhtml:p>
+		<xhtml:section xml:lang="cs">
+			<xhtml:h2>Morfologická analýza entit</xhtml:h2>
+			<xhtml:p>Odesílá výrazy označující entity, jak se vyskytují v textu, na UDPipe a zpracovává jejich reprezentativní podobu.</xhtml:p>
+			<xhtml:p>Každý typ entity se zpracovávvá samostatně.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
    
@@ -50,11 +51,22 @@
 	<p:option name="base-uri" as="xs:anyURI" select="static-base-uri()"/>
 	<p:option name="output-directory" as="xs:string" select="'../../../local/edition/entities/data'" />
 	<p:option name="document-id" as="xs:string" select="'named-entities'" />
+	<p:option name="chapters" as="xs:string" select="'17-19'" />
+	
 	
 	<!-- VARIABLES -->
 	<p:variable name="debug" select="$debug-path || '' ne ''" />
 	<p:variable name="debug-path-uri" select="resolve-uri($debug-path, $base-uri)" />
 	<p:variable name="output-directory-uri" select="resolve-uri($output-directory, $base-uri)" />
+	
+	<p:label-elements match="lad:page/lad:resource" attribute="local-uri" label="replace(./@local-uri, 'output/open-refine/', 'output/open-refine/' || '{$chapters}' || '/')" />
+	<p:label-elements match="lad:page/lad:resource" attribute="local-path" label="replace(./@local-path, 'output/open-refine/', 'output/open-refine/' || '{$chapters}' || '/')" />
+	
+	<p:identity name="resources" />
+	
+	<p:if test="$debug">
+		<p:store href="{$debug-path-uri}/tei/udpipe/00-resources.xml" />
+	</p:if>
 	
 	<!-- PIPELINE BODY -->
 	<p:insert position="last-child" name="report-start">
@@ -71,7 +83,8 @@
 		debug-path="{$debug-path}" 
 		base-uri="{$base-uri}"
 		name="udpipe-analysis">
-		<p:with-input port="source" pipe="source@enriching-by-morphology" select="/lad:documents/lad:document" />
+<!--		<p:with-input port="source" pipe="source@enriching-by-morphology" select="/lad:documents/lad:document" />-->
+		<p:with-input port="source" pipe="result@resources" select="/lad:documents/lad:document" />
 		<p:with-input port="settings" pipe="settings@enriching-by-morphology" />
 		<p:with-input port="report-in" pipe="result@report-start" />
 	</laud:get-udpipe-analyses>
@@ -123,7 +136,7 @@
 	</p:for-each>
 
 	<p:namespace-delete prefixes="laud xs xhtml" use-when="false()" />
-	<p:identity name="final" />
+	<p:identity name="final" use-when="false()" />
 	
 	<p:add-attribute match="lax:step[@type='lae:enrich-by-morphology'][not(@end)]" 
 		attribute-name="end" 
@@ -131,5 +144,7 @@
 		name="report-final">
 		<p:with-input port="source" pipe="result@report-start" />
 	</p:add-attribute>
+	
+	<p:identity name="final" />
 
 </p:declare-step>

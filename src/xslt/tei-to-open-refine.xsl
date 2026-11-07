@@ -35,6 +35,8 @@
  <xsl:variable name="whitespace-punctuation-regex">\s(\p{P})</xsl:variable>
  <xsl:variable name="whitespace-punctuation-regex-replacement">$1</xsl:variable>
  
+ <xsl:variable name="file-name-url" select="substring-before($file-name, '.xml')"/>
+ 
  <xsl:mode on-no-match="shallow-skip"/>
  <xsl:output method="xml" indent="yes" use-character-maps="whitespace" />
  
@@ -72,7 +74,7 @@
    <order><xsl:value-of select="position()"/></order>
    <id><xsl:value-of select="@xml:id"/></id>
    <!--<page><xsl:value-of select="$page-id"/></page>-->
-   <url><xsl:value-of select="concat($base-url, '/', $file-name, '?id=', $page-id, '&amp;view=page', '#', @xml:id)"/></url>
+   <url><xsl:value-of select="concat($base-url, '/', $file-name-url, '?id=', $page-id, '&amp;view=page', '#', @xml:id)"/></url>
    <!--<type><xsl:value-of select="$types?($key)"/></type>-->
    <original><xsl:value-of select="normalize-space()"/></original>
    <context>
@@ -85,12 +87,27 @@
    </context>
 <!--   <normalized><xsl:value-of select="normalize-space()"/></normalized>-->
    <wikidata><xsl:value-of select="normalize-space()"/></wikidata>
+   <!-- start version 2.0 -->
+   <wikidataID></wikidataID>
+   <wikidataURL></wikidataURL>
+   <!-- end   version 2.0 -->
    <viaf></viaf>
    <nkcraut></nkcraut>
    <cam></cam>
    <authorities></authorities>
    <bibliography></bibliography>
+   <note></note>
+   <!-- start version 2.0 -->
+   <description></description>
+   <register></register>
+   <annotation></annotation>
+   <identifier></identifier>
+   <!-- end   version 2.0 -->
   </item>
+ </xsl:template>
+ 
+ <xsl:template match="tei:placeName/tei:orgName | tei:persName/tei:orgName" mode="context">
+  <xsl:apply-templates select="parent::*" mode="#current" />
  </xsl:template>
  
  <xsl:template match="tei:persName | tei:placeName | tei:orgName" mode="context">
@@ -113,22 +130,25 @@
 <!--  <xsl:variable name="next" select="substring($followingText, 1, $length)" />-->
   <xsl:variable name="next" select="xt:get-text($following-tokens, 50)" />
 
-  <xsl:variable name="following-quote" select="concat('«', if($next = '' or matches($next, $starting-punctuation-regex)) then '' else ' ')"/>
-  <xsl:variable name="prev-quote" select="concat(if($prev = '') then '' else ' ', '»')"/>
+  <xsl:variable name="following-quote" select="concat('«', if($next = '' or starts-with($next, ' ') or matches($next, $starting-punctuation-regex)) then '' else ' ')"/>
+  <xsl:variable name="prev-quote" select="concat(if($prev = '' or ends-with($prev, ' ')) then '' else ' ', '»')"/>
 
   <xsl:value-of select="$start || $prev || $prev-quote || normalize-space(.) || $following-quote  || $next"/>
 
   
  </xsl:template>
  
- <xsl:function name="xt:get-text">
+ <xsl:function name="xt:get-text" as="xs:string">
   <xsl:param name="tokens" as="xs:string*" />
   <xsl:param name="max-length" as="xs:integer" />
   
   <xsl:variable name="lengths" select="for-each($tokens, string-length(?))"/>
   <xsl:variable name="sums" select="for $i in 1 to count($lengths) return sum($lengths[position() le $i])"/>
   <xsl:variable name="words" select="for $i in 1 to count($lengths) return if ($sums[$i] le $max-length) then $tokens[$i] else ()"/>
-  <xsl:variable name="text" select="string-join($words, ' ') => replace($whitespace-punctuation-regex, $whitespace-punctuation-regex-replacement)"/>
+  <xsl:variable name="text" select="string-join($words, ' ') => 
+   replace($whitespace-punctuation-regex, $whitespace-punctuation-regex-replacement) => 
+   replace('(\])(\w)', '$1 $2') =>
+   replace('\s\s+', ' ')"/>
   <xsl:variable name="result" select="if(count($words) gt count($tokens)) then $text else $text || ' …'"/>
   <xsl:value-of select="$result"/>
  </xsl:function>

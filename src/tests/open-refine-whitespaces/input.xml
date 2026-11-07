@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<div xmlns="http://www.tei-c.org/ns/1.0">
+ <pb n="95" xml:id="misc.dec-2.lib-1.pb0095" />
+ <p rendition="both">
+  <seg>XXIV. Moc šlechticů lze také odhadovat na základě nepřátel,</seg>
+  <note place="margin" type="label">Z válek, které vedli na vlastní náklady.</note>
+  <seg xml:space="preserve"> když se občas z vlastní vůle pustili do válek. Je známo, že </seg>
+  <persName type="noble" xml:id="noble.div-17.p-28.01" xml:space="preserve">Švihovští </persName>
+  <seg>sebrali vojsko, aby se zbraněmi utkali s </seg>
+  <persName type="noble" xml:id="noble.div-17.p-28.02">bavorskými vévody</persName>
+  <seg xml:space="preserve">; dále že se proti </seg>
+  <persName type="noble" xml:id="noble.div-17.p-28.03" xml:space="preserve">Šlikům </persName>
+  <seg xml:space="preserve">vydala do války celá česká šlechta, ale oni se jistý čas výtečně bránili a válku ukončili smírem, který nebyl příliš nepříznivý jejich zájmům atd. A to nehovořím o </seg>
+  <persName type="noble" xml:id="noble.div-17.p-28.04">Rožmbercích</persName>
+  <seg xml:space="preserve">, pánech </seg>
+  <persName type="noble" xml:id="noble.div-17.p-28.05" xml:space="preserve">z Lipé </persName>
+  <seg xml:space="preserve">a mnoha dalších rodech, které vedly války s králi </seg>
+  <persName type="person" xml:id="per.div-17.p-28.01">Janem</persName>
+  <seg xml:space="preserve">, </seg>
+  <persName type="person" xml:id="per.div-17.p-28.02">Zikmundem</persName>
+  <seg xml:space="preserve">, </seg>
+  <persName type="person" xml:id="per.div-17.p-28.03">Albrechtem</persName>
+  <seg xml:space="preserve">, </seg>
+  <persName type="person" xml:id="per.div-17.p-28.04" xml:space="preserve">Jiřím </persName>
+  <seg>a s dalšími.</seg>
+ </p>
+ <p rendition="both">
+  <seg xml:space="preserve">Ve </seg>
+  <placeName xml:id="plc.div-19.17.p-05.10" xml:space="preserve">Vídni </placeName>
+  <seg xml:space="preserve">jsou pohřbeni </seg>
+  <persName type="person" xml:id="per.div-19.17.p-05.21" xml:space="preserve">Ferdinand III. </persName>
+  <seg xml:space="preserve">se svým synem </seg>
+  <persName type="person"
+   xml:id="per.div-19.17.p-05.22">Ferdinandem IV.</persName>
+ </p>
+</div>

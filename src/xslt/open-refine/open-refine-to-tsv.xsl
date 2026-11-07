@@ -17,30 +17,27 @@
   </xd:desc>
  </xd:doc>
  
+ <xsl:import href="_open-refine-columns.xsl"/>
  
  <xsl:variable name="new-line" select="'&#xd;&#xa;'"/>
  <xsl:variable name="tab" select="'&#x9;'"/>
- <xsl:variable name="columns" select="map {
-  'order' : 'Pořadí',
-  'id' : 'ID',
-  'url' : 'Edice',
-  'original' : 'Originál',
-  'context' : 'Kontext',
-  'wikidata' : 'Wikidata',
-  'viaf' : 'VIAF',
-  'nkcraut' : 'NK ČR AUT',
-  'cam' : 'CAM',
-  'authorities' : 'Další autority',
-  'bibliography' : 'Literatura'
-  }"/>
- <xsl:variable name="colum-names" select="('Pořadí', 'ID', 'Edice', 'Originál', 'Kontext', 'Wikidata', 'VIAF', 'NK ČR AUT', 'CAM', 'Další autority', 'Literatura' )"/>
- <xsl:variable name="element-names" select="map:keys($columns)"/>
+ <xsl:variable name="column-names" select="('Typ', 'Pořadí', 'ID', 'Edice', 'Originál', 'Kontext', 'Wikidata', 'WikidataID', 'WikidataURL', 'VIAF', 'NK ČR AUT', 'CAM', 'Další autority', 'Literatura', 'Poznámka', 'Popis', 'Rejstřík', 'Anotace', 'Identifikátor' )"/>
+<!-- <xsl:variable name="element-names" select="map:keys($columns)"/>-->
+ <!-- negunguje; map vrací hodnoty v náhodném pořadí -->
+ <xsl:variable use-when="false()" 
+  name="columns-names"
+  select="map:for-each($json-columns-to-xml, function($k, $v) {$v})" />
+ <xsl:variable use-when="false()" 
+  name="column-names" 
+  select="map:keys($json-columns-to-xml)" />
+ 
+ <xsl:variable name="element-names" select="map:keys($xml-columns-to-json)" />
  <xsl:mode on-no-match="shallow-skip"/>
  
  <xsl:output method="text" omit-xml-declaration="yes" />
  
  <xsl:template match="/*">
-  <xsl:value-of select="string-join( $colum-names, $tab)"/>
+  <xsl:value-of select="string-join( $column-names, $tab)"/>
   <xsl:value-of select="$new-line"/>
   <xsl:apply-templates select="//item" />
  </xsl:template>

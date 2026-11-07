@@ -24,7 +24,7 @@
  <xsl:variable name="new-line" select="'&#xd;&#xa;'"/>
  
  <xsl:template match="item[type[. eq $entity]]/original | root/*[local-name() eq $entity]/item/original">
-<xsl:value-of select="."/>
+<xsl:value-of select="translate(., '()[]', '')"/>
 <xsl:value-of select="$new-line"/>
 <xsl:value-of select="$new-line"/> <!-- use 1 empty line to mitigate separate paragraph/sentence -->
  </xsl:template>
