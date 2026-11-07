@@ -13,3 +13,6 @@
 [submodule "src/includes/libri-augmentati"]
 	path = src/includes/libri-augmentati
 	url = git@github.com:moravianlibrary/libri-augmentati.git
+[submodule "src/includes/text-xpc-lib"]
+	path = src/includes/text-xpc-lib
+	url = git@github.com:daliboris/text-xpc-lib.git
