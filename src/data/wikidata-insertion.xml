@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ranges of chapters whose OpenRefine exports are inserted into the TEI edition as @key="wikidata-Q…"
+  by src/run/balbin-insert-wikidata.xpl (step bne:insert-wikidata-to-edition).
+
+  All paths are relative to xml:base (the directory local/edition next to this repository).
+  - exports-directory  directory with the OpenRefine JSON exports
+  - reports-directory  directory for the reports (<range id>.report.xml)
+  - range/@id          name of the range, used by the option "ranges" and for the report file
+  - range/@source      TEI file the annotation was made from (its @xml:id values must match the ID column)
+  - range/@exports     regular expression selecting the export files of the range
+  - range/@target      TEI file with the keys inserted
+
+  Add a new range of chapters by adding a range element.
+
+  Transfers (src/run/balbin-transfer-wikidata.xpl, steps bne:map-entity-ids and bne:insert-keys-from-maps)
+  carry the keys from the keyed range files (or other keyed TEI files) into a newer TEI file whose entity IDs
+  differ, using conversion tables of the IDs:
+  - maps-directory     directory for the conversion tables (<source id>-to-<transfer id>.xml)
+  - transfer/@id       name of the transfer, used by the option "transfers" and for the report file
+  - transfer/@target   newer TEI file without keys
+  - transfer/@result   TEI file with the transferred keys
+  - source/@range      a range above (its keyed @target is used), or
+  - source/@file       any keyed TEI file, with source/@id naming it (e.g. the previous keyed 00-19 after
+                       a new conversion of the DOCX)
+-->
+<bne:ranges xmlns:bne="https://www.daliboris.cz/ns/xproc/balbin/named-entities"
+ xml:base="../../../local/edition/"
+ exports-directory="entities/open-refine/"
+ reports-directory="text/wikidata/reports/"
+ maps-directory="text/wikidata/maps/">
+
+ <!-- The TEI conversion the exports were made from no longer exists in text/output/tei (the current file has
+  a different ID scheme); the edition keyed in April 2026 has the same @xml:id values, its old keys are
+  replaced. -->
+ <bne:range id="00-07"
+  source="text/publisher/tei/miscellanea-decas-ii-liber-i-00-07.xml"
+  exports="^.*-00-07-.*II\.json$"
+  target="text/wikidata/tei/miscellanea-decas-ii-liber-i-00-07.xml" />
+
+ <bne:range id="08-15"
+  source="text/output/tei/miscellanea-decas-ii-liber-i-08-15.xml"
+  exports="^.*-08-15-.*II\.json$"
+  target="text/wikidata/tei/miscellanea-decas-ii-liber-i-08-15.xml" />
+
+ <!-- persons and noble houses of chapters 16–19 -->
+ <bne:range id="16-19"
+  source="text/output/tei/miscellanea-decas-ii-liber-i-16-19.xml"
+  exports="^.*-16-19-.*II\.json$"
+  target="text/wikidata/tei/miscellanea-decas-ii-liber-i-16-19.xml" />
+
+ <!-- places and organizations of chapters 17–19 -->
+ <bne:range id="17-19"
+  source="text/output/tei/miscellanea-decas-ii-liber-i-17-19.xml"
+  exports="^.*-17-19-.*II\.json$"
+  target="text/wikidata/tei/miscellanea-decas-ii-liber-i-17-19.xml" />
+
+ <!-- all chapters; ranges 16-19 and 17-19 overlap in chapters XVII–XIX (different entity types are keyed) -->
+ <bne:transfer id="00-19"
+  target="text/output/tei/miscellanea-decas-ii-liber-i-00-19.xml"
+  result="text/wikidata/tei/miscellanea-decas-ii-liber-i-00-19.xml">
+  <bne:source range="00-07" />
+  <bne:source range="08-15" />
+  <bne:source range="16-19" />
+  <bne:source range="17-19" />
+ </bne:transfer>
+
+</bne:ranges>

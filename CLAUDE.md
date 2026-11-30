@@ -29,7 +29,7 @@ if needed, otherwise the machine-wide config applies. The existing `.cmd` launch
 
 ```powershell
 cd src/run
-Morgana -config=config.xml balbin-conversion.xpl
+Morgana "-config=config.xml" balbin-conversion.xpl
 Morgana balbin-facsimiles.xpl -input:source=../data/facsimiles.xml -option:output-directory=../../../local/edition -option:debug-path=../../_/debug
 ```
 
@@ -48,8 +48,18 @@ Regenerate pipeline documentation (`doc/README.{md,html,xml}`, generated – don
   - `balbin-entities.xpl` – morphological analysis of entities via UDPipe (from `libri-augmentati`).
   - `local.open-refine.xpl`, `balbin-openrefine.xpl` – prepare/pair entity data for OpenRefine, incl. pairing
     entities before and after editorial changes.
-  - `balbin-openrefine-to-tei.xpl` – OpenRefine JSON export → Wikidata download → TEI registers, insertion of
-    `@key`s into the edition.
+  - `balbin-openrefine-to-tei.xpl` (launchers `openrefine-to-tei.{ps1,sh}`) – OpenRefine JSON export →
+    Wikidata download → TEI registers → registers embedded in the `standOff` of the keyed texts of the transfers
+    (`*.full.xml`, `tei-embed-registers.xsl`), merged export; the option `stages` (`download convert embed
+    merge`) selects the stages.
+  - `balbin-insert-wikidata.xpl` (launchers `insert-wikidata.{ps1,sh}`) – inserts `@key="wikidata-Q…"` from the
+    OpenRefine exports into the TEI edition range by range; rows without a WikidataID get a local key
+    `balbin-<type>-<slug>` (assigned over all ranges at once, `open-refine-assign-local-keys.xsl`; the same keys
+    get register entries in `bne:convert-wikidata-to-tei`); ranges, input and output files are configured in
+    `src/data/wikidata-insertion.xml`, each run writes a matching report per range.
+  - `balbin-transfer-wikidata.xpl` (launchers `transfer-wikidata.{ps1,sh}`) – carries those keys into a newer
+    TEI file with different entity IDs (chapters 00–19) via conversion tables of IDs (`bne:transfer` in the
+    same configuration).
   - `balbin-facsimiles.xpl`, `balbin-resources.xpl`, `get-images-from-*.cmd` – page images / IIIF.
 - `src/xproc/*.xpl` – step libraries. Namespace prefixes: `bcl` conversion
   (`balbin-conversion-library.xpl`), `bne` Wikidata (`balbin-wikidata.xpl`), `br` resources, `bcm` materials.
@@ -69,8 +79,8 @@ Regenerate pipeline documentation (`doc/README.{md,html,xml}`, generated – don
 - `src/python/compare_docx_tei.py` (launchers `src/run/check-conversion.{ps1,sh}`) – regression check of the
   DOCX → TEI conversion: compares the wording of the source DOCX and the TEI output (standard library only);
   see `docs/conversion-check.md`.
-- `src/data/` – project inputs (facsimile list, NLP config); `src/etalon/` – reference outputs; `src/tests/` –
-  ad-hoc inputs for reproducing issues (no automated suite).
+- `src/data/` – project inputs (facsimile list, NLP config, ranges for inserting Wikidata keys);
+  `src/etalon/` – reference outputs; `src/tests/` – ad-hoc inputs for reproducing issues (no automated suite).
 - `docs/` – `conversion-check.md`, `changes.md` (behaviour changes), `gotchas.md` (pitfalls, e.g. DOCX vs. TEI
   note numbering); each with a Czech `.cz.md` translation.
 

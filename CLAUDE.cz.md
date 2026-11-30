@@ -1,4 +1,4 @@
-<!-- source-version: 2026-11-07T01:49:21 -->
+<!-- source-version: 2026-11-30T16:23:30 -->
 # CLAUDE.md
 
 Tento soubor obsahuje pokyny pro Claude Code (claude.ai/code) pro práci s kódem v tomto repozitáři.
@@ -30,7 +30,7 @@ konfigurace Morgany (Saxon 13, typy médií pro `.rels` a `.ixml`); případně 
 
 ```powershell
 cd src/run
-Morgana -config=config.xml balbin-conversion.xpl
+Morgana "-config=config.xml" balbin-conversion.xpl
 Morgana balbin-facsimiles.xpl -input:source=../data/facsimiles.xml -option:output-directory=../../../local/edition -option:debug-path=../../_/debug
 ```
 
@@ -49,8 +49,18 @@ Dokumentaci pipeline (`doc/README.{md,html,xml}`, generovaná – needitovat ru�
   - `balbin-entities.xpl` – morfologická analýza entit pomocí UDPipe (z `libri-augmentati`).
   - `local.open-refine.xpl`, `balbin-openrefine.xpl` – příprava a párování dat entit pro OpenRefine, včetně
     párování entit před redakčními úpravami a po nich.
-  - `balbin-openrefine-to-tei.xpl` – export JSON z OpenRefine → stažení Wikidat → rejstříky TEI, vložení
-    `@key` do edice.
+  - `balbin-openrefine-to-tei.xpl` (spouštěče `openrefine-to-tei.{ps1,sh}`) – export JSON z OpenRefine →
+    stažení Wikidat → rejstříky TEI → rejstříky vložené do `standOff` textů s klíči vzniklých přenosem
+    (`*.full.xml`, `tei-embed-registers.xsl`), sloučený export; volba `stages` (`download convert embed merge`)
+    vybírá fáze.
+  - `balbin-insert-wikidata.xpl` (spouštěče `insert-wikidata.{ps1,sh}`) – vloží `@key="wikidata-Q…"` z exportů
+    OpenRefine do edice TEI po rozsazích kapitol; řádky bez WikidataID dostanou lokální klíč
+    `balbin-<typ>-<slug>` (přidělovaný najednou pro všechny rozsahy, `open-refine-assign-local-keys.xsl`; pro
+    tytéž klíče vytvoří záznamy v rejstřících `bne:convert-wikidata-to-tei`); rozsahy, vstupní a výstupní soubory
+    jsou nastaveny v `src/data/wikidata-insertion.xml`, každý běh zapíše pro každý rozsah report o párování.
+  - `balbin-transfer-wikidata.xpl` (spouštěče `transfer-wikidata.{ps1,sh}`) – přenese tyto klíče do novějšího
+    souboru TEI s jinými identifikátory entit (kapitoly 00–19) pomocí převodních tabulek identifikátorů
+    (`bne:transfer` ve stejné konfiguraci).
   - `balbin-facsimiles.xpl`, `balbin-resources.xpl`, `get-images-from-*.cmd` – obrazy stran / IIIF.
 - `src/xproc/*.xpl` – knihovny kroků. Prefixy jmenných prostorů: `bcl` konverze
   (`balbin-conversion-library.xpl`), `bne` Wikidata (`balbin-wikidata.xpl`), `br` zdroje, `bcm` materiály.
@@ -68,7 +78,7 @@ Dokumentaci pipeline (`doc/README.{md,html,xml}`, generovaná – needitovat ru�
 - `src/python/compare_docx_tei.py` (spouštěče `src/run/check-conversion.{ps1,sh}`) – regresní kontrola konverze
   DOCX → TEI: porovnává znění zdrojového DOCX a výstupního TEI (jen standardní knihovna); viz
   `docs/conversion-check.md`.
-- `src/data/` – vstupy projektu (seznam faksimilí, konfigurace NLP); `src/etalon/` – referenční výstupy;
+- `src/data/` – vstupy projektu (seznam faksimilí, konfigurace NLP, rozsahy pro vkládání klíčů z Wikidat); `src/etalon/` – referenční výstupy;
   `src/tests/` – příležitostné vstupy pro reprodukci chyb (žádná automatická sada).
 - `docs/` – `conversion-check.md`, `changes.md` (změny chování), `gotchas.md` (úskalí, např. číslování poznámek
   v DOCX a v TEI); ke každému český překlad `.cz.md`.

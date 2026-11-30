@@ -17,3 +17,53 @@
   by regular expressions such as `^.*00-19(_.)?[^%\s]*\.*`, which would also match e.g.
   `MM_II_00-19_…_revize.docx`. Review copies live in the subfolder `revision/`, which `p:directory-list`
   (default `max-depth` 1) does not read.
+- **Entity IDs (`@xml:id`) are not stable between conversions.** `bne:insert-wikidata-to-edition` matches the
+  `ID` column of the OpenRefine exports to `@xml:id` in the TEI, so keys can only be inserted into the TEI file
+  the annotation was made from. Checked 2026-11-28: none of the 420 IDs of the `-00-07-` exports occur in the
+  current `text/output/tei/…-00-07.xml` (older scheme `plc.05.06` vs. `plc.div-05.p-…`), but 226 of them occur by
+  chance in `…-08-10.xml`; the merged `…-00-19.xml` contains only 64 of the 1135 IDs of chapters 16–19. The
+  TEI that chapters 00–07 were annotated on survives only as `text/publisher/tei/…-00-07.xml` (keyed in April
+  2026), which is therefore the source of range `00-07` in `src/data/wikidata-insertion.xml`.
+- **Duplicate entity IDs in the range files:** `text/output/tei/…-16-19.xml` has 183 entity IDs that occur more
+  than once (e.g. `per.div-16.p-07.01` for two different persons), `text/publisher/tei/…-00-07.xml` one
+  (`per.01.01`: Aristotle and Adolf Vratislav ze Šternberka); `…-08-15.xml` and `…-17-19.xml` have none
+  (checked 2026-11-29). The old step gave every element with the ID the key of the *last* matching row, so
+  Adolf Vratislav got Aristotle's `Q868`. `tei-insert-wikidata-keys.xsl` tells the elements apart by text
+  (Originál), page (Edice) and context (Kontext); all 687 rows of 16–19 are resolved.
+- **Chapter ranges in export names differ by entity type:** persons and noble houses of chapters 16–19 are in
+  `*-16-19-*` files and match `…-16-19.xml`; places and organizations are in `*-17-19-*` files and match all
+  their IDs only in `…-17-19.xml` (185 of 553 in `…-16-19.xml`). Hence two ranges `16-19` and `17-19` that
+  overlap in chapters XVII–XIX. `Balbin-rody-00-07-II_.json` is a byte-identical copy of
+  `Balbin-rody-00-07-II.json`; the filters end with `II\.json$`, which leaves it out.
+- **Export file filter:** `^.*-00-07-.*-II\.json$` misses `Balbin-mista-00-07-II.json` (the hyphen before `II`
+  is already consumed by `-00-07-`); use `^.*-00-07-.*II\.json$`.
+- **Chapter `@xml:id`s differ between the range files and the merged file:** each range file numbers its chapter
+  divs from its own start (`…-08-15.xml`: `div.01` = chapter VIII; `…-00-07.xml`: `div.01` = chapter I), while
+  `…-00-19.xml` has `div.00` = chapter I … `div.18` = chapter XIX. Match chapters by the Roman numeral at the
+  start of `head`, not by `@xml:id`.
+- **`Morgana -config=config.xml …` in PowerShell** splits the argument at the dot (Morgana then looks for
+  `src/run/config` and a pipeline `.xml`); quote it: `Morgana "-config=config.xml" …` (verified 2026-11-29).
+- **What `text/output/tei/…-00-19.xml` lacks compared with the range files** (found 2026-11-29 when
+  transferring keys): the dedication (`front` has no `div`; 5 keys of 00–07 cannot be transferred) and the
+  tagging of some entities whose text is still there (e.g. two `Cromerus` in chapter II, the second
+  `Švihovští` in chapter VI). Such keys are listed under `bne:keyed-unmatched` in
+  `text/wikidata/reports/00-19.report.xml`; they can only be restored by tagging the entity again.
+- **Paragraph numbers are not stable either:** in chapters VIII–XV, 00–19 has 6 paragraphs fewer than the range
+  file (merged paragraphs), so the `p-NN` part of the IDs shifts from there on; aligning paragraphs by text
+  works, comparing their numbers does not. Paragraphs inside notes must not be treated as blocks (it made the
+  alignment much worse).
+- **Local keys (`balbin-<type>-<slug>`) depend on the names in OpenRefine and on the order of the rows.** The
+  slug is made from the column `Wikidata` (or `Identifikátor`), so renaming an entity in OpenRefine changes its
+  key; entities of the same type with the same slug are numbered (`-2`, `-3`, …) in the order of their first row
+  (ranges in the order of `src/data/wikidata-insertion.xml`, files by name), so adding or removing rows can
+  renumber them. Always regenerate the keyed TEI files and the registers together. Rows without any
+  supplementary data (VIAF, …, Identifikátor) are never merged, even with the same name (1291 rows → 1252 keys,
+  checked 2026-11-29); merging is done in OpenRefine (same supplementary data or the column `Identifikátor`).
+  Rows with the same name but slightly different supplementary data stay separate: "Zbyněk z Hazmburka
+  (+1463)" has three keys (`balbin-person-zbynek-z-hazmburka-1463`, `…-1463-2`, `…-1463-3`) because the column
+  Literatura differs; the trailing `1463` comes from the name, `-2`/`-3` are the numbering.
+- **Duplicate `@xml:id`s in the registers** end up in `*.full.xml` (stage `embed` only reports them):
+  `wikidata-Q10857388` (Zbyněk Berka z Dubé) is twice in `persons.xml` and `wikidata-Q339592` (Černčičtí
+  z Kácova) is both a person and a noble house (checked 2026-11-29). The duplicates come from the OpenRefine
+  exports (the same Wikidata item in two rows or two entity types); fix them there or in the registers before
+  validating the full document.
