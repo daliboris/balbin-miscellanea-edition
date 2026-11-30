@@ -13,6 +13,13 @@
 - **Word does not allow comments inside footnotes** (COM: "comments can only be added to the main story";
   comment markers written into `footnotes.xml` are ignored). Review comments on a footnote must be anchored
   at its reference mark in the main text.
+- **Word COM `Document.Revisions` counts only the main text:** tracked changes in footnotes are in
+  `Document.StoryRanges(2).Revisions` (2 = footnotes story). The dots copy of MISC II/2 shows 0 revisions in
+  `Document.Revisions` but 63 in the footnotes story (checked 2026-11-30).
+- **`pwsh -File script.ps1 -Stage a,b`** passes `a,b` to a `[string[]]` parameter as one string (in contrast to
+  calling the script from a PowerShell prompt); `revision.ps1` therefore splits the values at commas.
+- **Footnote dots and ordinals:** in Czech the period of an ordinal also ends the sentence, so removing the final
+  period of a margin note such as „Marg.: VII. Jindřich III.“ breaks the ordinal; `dots.py` keeps such periods.
 - **Do not put derived DOCX files into `text/input/docx` itself:** `balbin-conversion.xpl` selects input files
   by regular expressions such as `^.*00-19(_.)?[^%\s]*\.*`, which would also match e.g.
   `MM_II_00-19_…_revize.docx`. Review copies live in the subfolder `revision/`, which `p:directory-list`

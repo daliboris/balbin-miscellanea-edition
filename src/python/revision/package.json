@@ -1,0 +1,8 @@
+{
+  "name": "balbin-revision",
+  "private": true,
+  "description": "DOCX generators for the editors' review of the translation (see docs/revision.md)",
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

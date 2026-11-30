@@ -1,5 +1,21 @@
 # Changes
 
+## 2026-11-30 – Scripts for the editors' review of the translation
+
+- **Request:** apply the proofreading procedure used for `MM_II_00-19_po_korr_2026_1106_BL.docx` to
+  `MISC_II_2_pars I-IV_upr_MH_2026_1128_new_clean.docx`, then keep the scripts and describe them.
+- **What:** new folder `src/python/revision/` (Python scripts with `lxml`, DOCX generators in Node.js with `docx`),
+  book data in `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`), launchers
+  `src/run/revision.{ps1,sh}` with stages `setup text dots review bib verify`, description in `docs/revision.md`;
+  `.gitignore` ignores `src/python/revision/node_modules/` and `__pycache__/`.
+- **Why:** the scripts of the first two review rounds (Liber I, November 2026) lived only in session scratch
+  directories and were lost; they had to be recovered from session transcripts. Book-specific content (findings,
+  bibliography, texts of the overview, grouping into parts, excluded footnotes) is now separated from the code.
+- **Change against the earlier procedure:** the footnote dot rule no longer removes a period that belongs to an
+  ordinal or an abbreviation (17 margin notes in MISC II/2, e.g. „VII. Jindřich III.“).
+- **Result:** the launchers reproduce the outputs delivered to `revision/MISC_II_2/` (252 comments, 63 tracked
+  changes, 86 bibliographic entries); the conversion pipelines are unchanged.
+
 ## 2026-11-29 – Embedding the registers into the TEI text
 
 - **Request:** add a step that copies the entities generated from OpenRefine (`<tei:listPerson>` etc.) into the

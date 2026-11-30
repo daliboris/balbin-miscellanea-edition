@@ -78,9 +78,12 @@ Dokumentaci pipeline (`doc/README.{md,html,xml}`, generovaná – needitovat ru�
 - `src/python/compare_docx_tei.py` (spouštěče `src/run/check-conversion.{ps1,sh}`) – regresní kontrola konverze
   DOCX → TEI: porovnává znění zdrojového DOCX a výstupního TEI (jen standardní knihovna); viz
   `docs/conversion-check.md`.
+- `src/python/revision/` (spouštěče `src/run/revision.{ps1,sh}`) – redakční kontrola DOCX s překladem: kopie
+  s komentáři Wordu, tečky v poznámkách jako sledované změny, přehled a tabulka citované literatury (Python + `lxml`,
+  Node.js + `docx`); data knihy v `books/<kniha>/`; viz `docs/revision.md`.
 - `src/data/` – vstupy projektu (seznam faksimilí, konfigurace NLP, rozsahy pro vkládání klíčů z Wikidat); `src/etalon/` – referenční výstupy;
   `src/tests/` – příležitostné vstupy pro reprodukci chyb (žádná automatická sada).
-- `docs/` – `conversion-check.md`, `changes.md` (změny chování), `gotchas.md` (úskalí, např. číslování poznámek
+- `docs/` – `conversion-check.md`, `revision.md`, `changes.md` (změny chování), `gotchas.md` (úskalí, např. číslování poznámek
   v DOCX a v TEI); ke každému český překlad `.cz.md`.
 
 ## Submoduly (`src/includes/`)

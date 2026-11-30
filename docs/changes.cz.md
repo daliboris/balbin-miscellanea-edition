@@ -1,6 +1,22 @@
 <!-- source-version: 2026-11-30T16:24:36 -->
 # Změny
 
+## 2026-11-30 – skripty pro redakční kontrolu překladu
+
+- **Požadavek:** použít postup korektur z `MM_II_00-19_po_korr_2026_1106_BL.docx` na
+  `MISC_II_2_pars I-IV_upr_MH_2026_1128_new_clean.docx`, potom skripty uložit a popsat.
+- **Co:** nová složka `src/python/revision/` (skripty v Pythonu s `lxml`, generátory DOCX v Node.js s `docx`), data
+  knihy v `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`), spouštěče
+  `src/run/revision.{ps1,sh}` s fázemi `setup text dots review bib verify`, popis v `docs/revision.md`;
+  `.gitignore` ignoruje `src/python/revision/node_modules/` a `__pycache__/`.
+- **Proč:** skripty prvních dvou kol kontroly (Liber I, listopad 2026) byly jen v pracovních adresářích sezení
+  a ztratily se; musely se obnovit z přepisů sezení. Obsah specifický pro knihu (nálezy, bibliografie, texty
+  přehledu, rozdělení na části, vynechané poznámky) je teď oddělen od kódu.
+- **Změna proti dřívějšímu postupu:** pravidlo pro tečky v poznámkách už neodebírá tečku, která patří k řadové
+  číslovce nebo zkratce (17 marginálií v MISC II/2, např. „VII. Jindřich III.“).
+- **Výsledek:** spouštěče reprodukují výstupy předané do `revision/MISC_II_2/` (252 komentářů, 63 sledovaných
+  změn, 86 bibliografických údajů); konverzní pipeline se nemění.
+
 ## 2026-11-29 – vložení rejstříků do textu TEI
 
 - **Požadavek:** přidat krok, který zkopíruje entity vygenerované z OpenRefine (`<tei:listPerson>` apod.) do

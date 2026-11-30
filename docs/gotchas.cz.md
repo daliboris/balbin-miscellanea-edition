@@ -12,6 +12,13 @@
 - **Word nedovoluje komentáře uvnitř poznámek pod čarou** (COM: „komentáře lze přidávat pouze do hlavní
   povídky“; značky komentářů zapsané do `footnotes.xml` Word ignoruje). Revizní komentáře k poznámce je nutné
   ukotvit na její značce v hlavním textu.
+- **Word COM `Document.Revisions` počítá jen hlavní text:** sledované změny v poznámkách jsou
+  v `Document.StoryRanges(2).Revisions` (2 = poznámky pod čarou). Kopie s tečkami MISC II/2 má v
+  `Document.Revisions` 0 revizí, v poznámkách 63 (ověřeno 30. 11. 2026).
+- **`pwsh -File script.ps1 -Stage a,b`** předá parametru `[string[]]` hodnotu `a,b` jako jeden řetězec (na rozdíl
+  od volání skriptu z příkazové řádky PowerShellu); `revision.ps1` proto hodnoty dělí podle čárek.
+- **Tečky v poznámkách a řadové číslovky:** v češtině tečka řadové číslovky zároveň končí větu, takže odebráním
+  koncové tečky marginálie jako „Marg.: VII. Jindřich III.“ se poruší číslovka; `dots.py` takové tečky ponechává.
 - **Odvozené soubory DOCX nedávej přímo do `text/input/docx`:** `balbin-conversion.xpl` vybírá vstupní soubory
   regulárními výrazy jako `^.*00-19(_.)?[^%\s]*\.*`, které by zachytily např. i `MM_II_00-19_…_revize.docx`.
   Revizní kopie jsou v podsložce `revision/`, kterou `p:directory-list` (výchozí `max-depth` 1) nečte.

@@ -1,1 +1,4 @@
 _/**
+src/python/revision/node_modules/
+__pycache__/
+src/python/revision/books/
