@@ -1,21 +1,48 @@
 #!/usr/bin/env bash
-# Editors' review of a translation DOCX (see docs/revision.md).
-# Stages: setup, text, dots, review, bib, verify; "all" = dots review bib verify.
-#   setup  - create the Python venv (lxml) in _/revision-venv and install the Node package docx
-#   text   - unpack the DOCX and dump its text with inlined footnotes (input for writing findings.py)
-#   dots   - footnote periods as tracked changes -> <source>_tecky.docx
-#   review - comments from findings.py -> <source>_revize.docx, overview -> <name>_prehled_revize.docx
-#   bib    - table of cited literature from bib_spec.py -> <name>_citovana_literatura.docx
-#   verify - check that the copies do not change the text of the translation
-# Usage: revision.sh [-d docx] [-b book] [-o output-dir] [-w work-dir] [-f] [stage ...]
-# Example: ./revision.sh -d '../../../local/edition/text/input/docx/MISC_II_2_pars I-IV_upr_MH_2026_1128_new_clean.docx' -b misc-ii-2 all
+usage() {
+  cat <<'USAGE'
+Editors' review of a translation DOCX: copies with Word comments and tracked changes, overview, literature.
+
+Runs the scripts of src/python/revision (Python + lxml, Node.js + docx); see docs/revision.md.
+Book data (findings, bibliography) are in src/python/revision/books/<book> (internal, git-ignored).
+Same behaviour as revision.ps1.
+
+Usage: src/scripts/revision.sh [-d docx] [-b book] [-o output-dir] [-w work-dir] [-f] [stage ...]
+
+  -d docx         translation DOCX; a relative path is relative to the current directory
+                  (required except for the stage setup)
+  -b book         name of a book in src/python/revision/books, or a path to a book directory
+                  (default: misc-ii-2)
+  -o output-dir   directory for the resulting DOCX files; a relative path is relative to the current
+                  directory (default: local/edition/text/input/docx/revision/<name of the book> next to
+                  this repository)
+  -w work-dir     working directory; a relative path is relative to the current directory
+                  (default: _/revision/<book> in the repository)
+  -f              overwrite existing results
+  -h, --help, -?  show this help
+  stage           setup, text, dots, review, bib, verify; "all" = dots review bib verify (default: all)
+    setup  - create the Python venv (lxml) in _/revision-venv and install the Node package docx
+    text   - unpack the DOCX and dump its text with inlined footnotes (input for writing findings.py)
+    dots   - footnote periods as tracked changes -> <source>_tecky.docx
+    review - comments from findings.py -> <source>_revize.docx, overview -> <name>_prehled_revize.docx
+    bib    - table of cited literature from bib_spec.py -> <name>_citovana_literatura.docx
+    verify - check that the copies do not change the text of the translation
+
+Examples:
+  src/scripts/revision.sh setup
+  src/scripts/revision.sh -d '../local/edition/text/input/docx/MISC_II_2_pars-I-IV_upr_MH_2026_1128_new_clean.docx' -b misc-ii-2 all
+USAGE
+}
 set -euo pipefail
-cd "$(dirname "$0")"
+case "${1:-}" in -h|--help|'-?') usage; exit 0 ;; esac
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+EDITION="$(dirname "$REPO")/local/edition"
 DOCX=''; BOOK='misc-ii-2'; OUTPUT=''; WORK=''; FORCE=0
-while getopts 'd:b:o:w:f' opt; do
+while getopts 'd:b:o:w:fh' opt; do
   case $opt in
     d) DOCX=$OPTARG ;; b) BOOK=$OPTARG ;; o) OUTPUT=$OPTARG ;; w) WORK=$OPTARG ;; f) FORCE=1 ;;
-    *) sed -n '2,11p' "$0"; exit 2 ;;
+    h) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
   esac
 done
 shift $((OPTIND - 1))
@@ -23,9 +50,9 @@ STAGES=("${@:-all}")
 [[ " ${STAGES[*]} " == *' all '* ]] && STAGES=("${STAGES[@]/all/}" dots review bib verify)
 has() { [[ " ${STAGES[*]} " == *" $1 "* ]]; }
 
-LIB="$(cd ../python/revision && pwd)"
+LIB="$REPO/src/python/revision"
 if [ -d "$BOOK" ]; then BOOKDIR="$(cd "$BOOK" && pwd)"; else BOOKDIR="$LIB/books/$BOOK"; fi
-VENV=../../_/revision-venv
+VENV="$REPO/_/revision-venv"
 if [ -x "$VENV/Scripts/python.exe" ]; then PY="$VENV/Scripts/python.exe"; else PY="$VENV/bin/python"; fi
 
 if has setup; then
@@ -45,8 +72,8 @@ fi
 
 NAME="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["name"])' "$BOOKDIR/book.json")"
 BASE="$(basename "$DOCX")"; BASE="${BASE%.docx}"
-OUTPUT="${OUTPUT:-../../../local/edition/text/input/docx/revision/$NAME}"
-WORK="${WORK:-../../_/revision/$BOOK}"
+OUTPUT="${OUTPUT:-$EDITION/text/input/docx/revision/$NAME}"
+WORK="${WORK:-$REPO/_/revision/$BOOK}"
 mkdir -p "$OUTPUT" "$WORK"
 UNPACKED="$WORK/unpacked"
 
