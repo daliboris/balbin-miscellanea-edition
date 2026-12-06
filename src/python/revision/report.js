@@ -140,8 +140,11 @@ if (D) {
 children.push(h1('6. Tečky v poznámkách (sledované změny)'));
 children.push(p(`Podle pravidel z redakce Liber I jsou v kopii ${BASE}_tecky.docx vloženy sledované změny autora „Claude (kontrola)“. Dají se přijmout hromadně nebo jednotlivě; jiné změny kopie neobsahuje.`));
 children.push(bullet(`Za úseky „Marg.“ odstraněna koncová tečka: ${D.marg}×.`));
-children.push(bullet(`Za úseky „Cit.“ doplněna tečka: ${D.cit}×; za úseky „Pozn.“: ${D.pozn}× (většinou za internetovou adresou).`));
-children.push(bullet(`Tečka ponechána, protože patří k řadové číslovce (${D.kept.length}×): marginálie „I.“ až „IV.“ v předmluvě a pořadová čísla s panovnickými čísly v řadách maršálků a číšníků („VII. Jindřich III.“, „XVII.“). Rozhodněte, zda u nich tečku ponechat.`));
+children.push(bullet(`Za úseky „Cit.“ doplněna tečka: ${D.cit}×; za úseky „Pozn.“: ${D.pozn}×.`));
+if (D.kept.length) {
+  const ex = D.kept.slice(0, 3).map(x => `pozn. ${x[0]}: „…${x[2].slice(-30)}“`).join('; ');
+  children.push(bullet(`Tečka ponechána, protože patří k řadové číslovce nebo zkratce (${D.kept.length}×, např. ${ex}). Rozhodněte, zda u nich tečku ponechat.`));
+}
 children.push(table([1200, 4500, 9138], ['Pozn.', 'Důvod', 'Úsek'],
   D.skipped.map(x => [x[0], x[1].replace('NEUPRAVENO – ', 'neupraveno: '), x[2]])));
 }

@@ -16,6 +16,9 @@
 - **Word COM `Document.Revisions` counts only the main text:** tracked changes in footnotes are in
   `Document.StoryRanges(2).Revisions` (2 = footnotes story). The dots copy of MISC II/2 shows 0 revisions in
   `Document.Revisions` but 63 in the footnotes story (checked 2026-11-30).
+- **The translation DOCX may contain unaccepted tracked changes** (Animadversiones, 2026-12-06: 32 insertions,
+  12 deletions by the editors). Rejecting *all* changes of the dots copy also rejects these, so `verify_texts.py`
+  rejects only changes by „Claude (kontrola)“; the text for reading (`docx_text.txt`) shows the changes accepted.
 - **`pwsh -File script.ps1 -Stage a,b`** passes `a,b` to a `[string[]]` parameter as one string (in contrast to
   calling the script from a PowerShell prompt); `revision.ps1` therefore splits the values at commas.
 - **Footnote dots and ordinals:** in Czech the period of an ordinal also ends the sentence, so removing the final

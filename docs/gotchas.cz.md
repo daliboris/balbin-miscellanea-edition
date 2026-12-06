@@ -1,4 +1,4 @@
-<!-- source-version: 2026-11-30T16:23:30 -->
+<!-- source-version: 2026-12-06T12:01:50 -->
 # Úskalí
 
 - **Čísla poznámek v DOCX ≠ čísla poznámek v TEI.** Marginálie jsou v DOCX zapsány jako poznámky pod čarou
@@ -15,6 +15,9 @@
 - **Word COM `Document.Revisions` počítá jen hlavní text:** sledované změny v poznámkách jsou
   v `Document.StoryRanges(2).Revisions` (2 = poznámky pod čarou). Kopie s tečkami MISC II/2 má v
   `Document.Revisions` 0 revizí, v poznámkách 63 (ověřeno 30. 11. 2026).
+- **DOCX s překladem může obsahovat nepřijaté sledované změny** (Animadversiones, 6. 12. 2026: 32 vložení,
+  12 odstranění od redakce). Odmítnutí *všech* změn v kopii s tečkami odmítne i tyto, proto `verify_texts.py`
+  odmítá jen změny autora „Claude (kontrola)“; text ke čtení (`docx_text.txt`) ukazuje změny přijaté.
 - **`pwsh -File script.ps1 -Stage a,b`** předá parametru `[string[]]` hodnotu `a,b` jako jeden řetězec (na rozdíl
   od volání skriptu z příkazové řádky PowerShellu); `revision.ps1` proto hodnoty dělí podle čárek.
 - **Tečky v poznámkách a řadové číslovky:** v češtině tečka řadové číslovky zároveň končí větu, takže odebráním
