@@ -30,7 +30,7 @@
  
  <xsl:template match="/">
   <tei:TEI>
-   <xsl:copy-of select="doc(concat('../data/', $document-id, '.xml'))/tei:TEI/tei:teiHeader"/>
+   <xsl:copy-of select="doc(concat('../../data/', $document-id, '.xml'))/tei:TEI/tei:teiHeader"/>
    <tei:text>
     <xsl:apply-templates />
    </tei:text>

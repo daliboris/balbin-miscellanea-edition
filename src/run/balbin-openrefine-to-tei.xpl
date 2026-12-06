@@ -9,7 +9,7 @@
 	xmlns:xhtml="http://www.w3.org/1999/xhtml"
 	version="3.0">
 	
-	<p:import href="../xproc/balbin-wikidata.xpl" />
+	<p:import href="../xproc/balbin-wikidata-xpc-lib.xpl" />
 	<p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
 	
 	<p:documentation>

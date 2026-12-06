@@ -13,10 +13,15 @@
 	<p:import href="../includes/file-system-xpc-lib/src/xproc/file-system-xpc-lib.xpl" />
 	
 	
+	<!-- TODO: probably taken over from another project (namespace xmt of example.com) and not run for a long time: the default directories (../../../text/input/docx, ../../../_/output/docx) follow an older layout (now local/edition/text/input/docx), and p:store of file-details.xml fails without debug-path. Kept for now (2026-12-06); update the defaults or remove the pipeline. -->
 	<p:documentation>
-		<xhtml:section>
-			<xhtml:h2></xhtml:h2>
-			<xhtml:p></xhtml:p>
+		<xhtml:section xml:lang="en">
+			<xhtml:h1>Parts of DOCX documents</xhtml:h1>
+			<xhtml:p>Diagnostic tool for the DOCX conversion: for each DOCX file of <xhtml:code>input-directory</xhtml:code> stores selected OOXML parts (document, styles, footnotes, comments) and the XML made by <xhtml:code>docx-xpc-lib</xhtml:code> with direct formatting, with and without cleaned markup, into <xhtml:code>{output-directory}/ooxml/{file}</xhtml:code>.</xhtml:p>
+		</xhtml:section>
+		<xhtml:section xml:lang="cs">
+			<xhtml:h1>Části dokumentů DOCX</xhtml:h1>
+			<xhtml:p>Diagnostický nástroj pro převod DOCX: pro každý soubor DOCX ze složky <xhtml:code>input-directory</xhtml:code> uloží vybrané části OOXML (dokument, styly, poznámky pod čarou, komentáře) a XML vytvořené knihovnou <xhtml:code>docx-xpc-lib</xhtml:code> s přímým formátováním, s vyčištěným značkováním i bez něj, do složky <xhtml:code>{output-directory}/ooxml/{soubor}</xhtml:code>.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
    
@@ -32,6 +37,18 @@
 	<p:option name="input-directory" as="xs:string" select="'../../../text/input/docx'"  />
 
 	<p:declare-step type="xmt:process-docx" name="processing-docx">
+
+		<p:documentation>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Process a DOCX document</xhtml:h2>
+				<xhtml:p>Stores selected OOXML parts of the DOCX on the source port into <xhtml:code>{output-directory}/content</xhtml:code> and its XML with direct formatting, with and without cleaned markup, into <xhtml:code>{output-directory}/xml</xhtml:code>. The OOXML relations are switched off with <xhtml:code>use-when</xhtml:code>. Returns the source unchanged.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Zpracování dokumentu DOCX</xhtml:h2>
+				<xhtml:p>Uloží vybrané části OOXML dokumentu DOCX ze vstupu do <xhtml:code>{output-directory}/content</xhtml:code> a jeho XML s přímým formátováním, s vyčištěným značkováním i bez něj, do <xhtml:code>{output-directory}/xml</xhtml:code>. Relace OOXML jsou vypnuté pomocí <xhtml:code>use-when</xhtml:code>. Na výstupu je nezměněný vstup.</xhtml:p>
+			</xhtml:section>
+		</p:documentation>
+
 		
 		<p:input port="source" primary="true" />
 		<p:output port="result" primary="true" pipe="source@processing-docx" />

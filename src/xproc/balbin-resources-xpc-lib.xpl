@@ -14,9 +14,13 @@
 	<p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
 	
 	<p:documentation>
-		<xhtml:section>
-			<xhtml:h1></xhtml:h1>
-			<xhtml:p></xhtml:p>
+		<xhtml:section xml:lang="en">
+			<xhtml:h1>Resources: facsimiles and tables of entities</xhtml:h1>
+			<xhtml:p>Steps for the resources of the edition: downloading the facsimiles (<xhtml:code>br:download-facsimiles</xhtml:code>), renaming exported files (<xhtml:code>br:rename-files</xhtml:code>) and converting the tables of entities to TEI with records from Wikidata (<xhtml:code>br:convert-to-tei</xhtml:code>, <xhtml:code>br:enrich-wikidata</xhtml:code>, <xhtml:code>br:get-wikidata</xhtml:code>). Used by <xhtml:code>src/run/balbin-facsimiles.xpl</xhtml:code> and <xhtml:code>src/run/balbin-resources.xpl</xhtml:code>.</xhtml:p>
+		</xhtml:section>
+		<xhtml:section xml:lang="cs">
+			<xhtml:h1>Zdroje: faksimile a tabulky entit</xhtml:h1>
+			<xhtml:p>Kroky pro zdroje edice: stažení faksimilí (<xhtml:code>br:download-facsimiles</xhtml:code>), přejmenování exportovaných souborů (<xhtml:code>br:rename-files</xhtml:code>) a převod tabulek entit do TEI se záznamy z Wikidat (<xhtml:code>br:convert-to-tei</xhtml:code>, <xhtml:code>br:enrich-wikidata</xhtml:code>, <xhtml:code>br:get-wikidata</xhtml:code>). Používají je <xhtml:code>src/run/balbin-facsimiles.xpl</xhtml:code> a <xhtml:code>src/run/balbin-resources.xpl</xhtml:code>.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
 	
@@ -27,9 +31,13 @@
    -->
 	<p:declare-step type="br:rename-files" name="renaming-files">
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Rename the files</xhtml:h2>
+				<xhtml:p>Renames the files of <xhtml:code>input-directory</xhtml:code>: removes <xhtml:code>Balbin-</xhtml:code> and <xhtml:code>-II</xhtml:code> from their names (<xhtml:code>dxfs:rename</xhtml:code>). Returns the list of the files with the old and new names.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Přejmenování souborů</xhtml:h2>
+				<xhtml:p>Přejmenuje soubory ve složce <xhtml:code>input-directory</xhtml:code>: odstraní z jejich názvů <xhtml:code>Balbin-</xhtml:code> a <xhtml:code>-II</xhtml:code> (<xhtml:code>dxfs:rename</xhtml:code>). Na výstupu je seznam souborů se starými a novými názvy.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		
@@ -101,10 +109,15 @@
 	-->
 	<p:declare-step type="br:convert-to-tei" name="convertin-to-tei">
 		
+		<!-- TODO: the option output-directory is required but not used, the results are only on the result port. Kept for now (2026-12-06); store the results there, or drop the option. -->
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Tables of entities to TEI</xhtml:h2>
+				<xhtml:p>Converts the TSV tables of <xhtml:code>input-directory</xhtml:code> to TEI lists of entities (<xhtml:code>tsv-to-xml.xsl</xhtml:code>); the beginning of the file name selects the type of entity: <xhtml:code>osoby</xhtml:code> = person, <xhtml:code>mista</xhtml:code> = place, <xhtml:code>rody</xhtml:code> = noble house. Entities with a Wikidata identifier get the record from Wikidata (<xhtml:code>br:enrich-wikidata</xhtml:code>). Returns the TEI documents.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Tabulky entit do TEI</xhtml:h2>
+				<xhtml:p>Převede tabulky TSV ze složky <xhtml:code>input-directory</xhtml:code> na seznamy entit v TEI (<xhtml:code>tsv-to-xml.xsl</xhtml:code>); začátek názvu souboru určuje typ entity: <xhtml:code>osoby</xhtml:code> = osoba, <xhtml:code>mista</xhtml:code> = místo, <xhtml:code>rody</xhtml:code> = rod. Entity s identifikátorem z Wikidat dostanou záznam z Wikidat (<xhtml:code>br:enrich-wikidata</xhtml:code>). Na výstupu jsou dokumenty TEI.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		
@@ -191,9 +204,13 @@
 		
 		
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Add the Wikidata records</xhtml:h2>
+				<xhtml:p>Replaces each <xhtml:code>tei:idno</xhtml:code> with <xhtml:code>@Wikidata</xhtml:code> by the result of <xhtml:code>br:get-wikidata</xhtml:code> for its identifier.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Doplnění záznamů z Wikidat</xhtml:h2>
+				<xhtml:p>Nahradí každý <xhtml:code>tei:idno</xhtml:code> s atributem <xhtml:code>@Wikidata</xhtml:code> výsledkem kroku <xhtml:code>br:get-wikidata</xhtml:code> pro jeho identifikátor.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		
@@ -254,9 +271,13 @@
 		
 		
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Get a Wikidata item</xhtml:h2>
+				<xhtml:p>Downloads the Wikidata item whose identifier is the text of the source element through the Wikibase REST API (<xhtml:code>https://www.wikidata.org/w/rest.php/wikibase/v1/entities/items/{id}</xhtml:code>) and returns the response.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Získání položky z Wikidat</xhtml:h2>
+				<xhtml:p>Stáhne položku z Wikidat, jejímž identifikátorem je text vstupního elementu, přes Wikibase REST API (<xhtml:code>https://www.wikidata.org/w/rest.php/wikibase/v1/entities/items/{id}</xhtml:code>) a vrátí odpověď.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		
@@ -319,12 +340,12 @@
 		
 		<p:documentation>
 			<xhtml:section xml:lang="en">
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+				<xhtml:h2>Download the facsimiles</xhtml:h2>
+				<xhtml:p>Downloads the images of the pages from an online source to a local directory: for each <xhtml:code>tei:graphic</xhtml:code> with <xhtml:code>@source</xhtml:code> stores the image at <xhtml:code>@url</xhtml:code>, relative to <xhtml:code>output-directory</xhtml:code> (or to <xhtml:code>base-uri</xhtml:code> if the option is empty). Returns the number of the images.</xhtml:p>
 			</xhtml:section>
 			<xhtml:section xml:lang="cs">
 				<xhtml:h2>Stažení faksimilí</xhtml:h2>
-				<xhtml:p>Stáhne digitální kopie obrázků z on-line zdroje do lokální složky.</xhtml:p>
+				<xhtml:p>Stáhne digitální kopie obrázků z on-line zdroje do lokální složky: pro každý <xhtml:code>tei:graphic</xhtml:code> s atributem <xhtml:code>@source</xhtml:code> uloží obrázek do <xhtml:code>@url</xhtml:code>, relativně ke složce <xhtml:code>output-directory</xhtml:code> (nebo k <xhtml:code>base-uri</xhtml:code>, je-li volba prázdná). Na výstupu je počet obrázků.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		

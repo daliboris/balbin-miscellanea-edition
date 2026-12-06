@@ -14,9 +14,25 @@
 	<p:import href="../xproc/balbin-resources-xpc-lib.xpl" />
 	
 	<p:documentation>
-		<xhtml:section>
-			<xhtml:h2></xhtml:h2>
-			<xhtml:p></xhtml:p>
+		<xhtml:section xml:lang="en">
+			<xhtml:h1>Conversion of the lists of entities to TEI</xhtml:h1>
+			<xhtml:p>Converts the tables of entities (TSV files <xhtml:code>osoby</xhtml:code>, <xhtml:code>mista</xhtml:code>,
+				<xhtml:code>rody</xhtml:code> in <xhtml:code>input-directory</xhtml:code>) to TEI lists of persons, places
+				and noble houses, adds the records from Wikidata to the entities with a Wikidata identifier
+				(<xhtml:code>br:convert-to-tei</xhtml:code>) and returns them. The step
+				<xhtml:code>br:rename-files</xhtml:code> (shortens the names of the exported files) is switched off with
+				<xhtml:code>p:use-when</xhtml:code>.</xhtml:p>
+			<xhtml:p>Run from the repository: <xhtml:code>src/scripts/resources.ps1</xhtml:code>.</xhtml:p>
+		</xhtml:section>
+		<xhtml:section xml:lang="cs">
+			<xhtml:h1>Převod seznamů entit do TEI</xhtml:h1>
+			<xhtml:p>Převede tabulky entit (soubory TSV <xhtml:code>osoby</xhtml:code>, <xhtml:code>mista</xhtml:code>,
+				<xhtml:code>rody</xhtml:code> ve složce <xhtml:code>input-directory</xhtml:code>) na seznamy osob, míst a rodů
+				v TEI, k entitám s identifikátorem z Wikidat doplní záznam z Wikidat
+				(<xhtml:code>br:convert-to-tei</xhtml:code>) a vrátí je na výstupu. Krok
+				<xhtml:code>br:rename-files</xhtml:code> (zkrácení názvů exportovaných souborů) je vypnutý pomocí
+				<xhtml:code>p:use-when</xhtml:code>.</xhtml:p>
+			<xhtml:p>Spuštění z repozitáře: <xhtml:code>src/scripts/resources.ps1</xhtml:code>.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
 	

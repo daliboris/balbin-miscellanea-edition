@@ -1,5 +1,9 @@
 xquery version "3.1" encoding "utf-8";
 
+(: TODO: not called by any pipeline. It builds a TEI facsimile list from IIIF manifests (ONB, NKP), probably
+   the one-off source of src/data/facsimiles.xml. Kept for now (2026-12-06); document how it was run, or
+   remove it, when the facsimile list no longer needs to be regenerated. :)
+
 declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
 declare namespace tei = "http://www.tei-c.org/ns/1.0";
 						

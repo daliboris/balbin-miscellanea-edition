@@ -20,7 +20,7 @@
  	</xhtml:section>
  </p:documentation>
 	
-  <p:import href="../xproc/balbin-conversion-library.xpl" />
+  <p:import href="../xproc/balbin-conversion-xpc-lib.xpl" />
 	<p:import href="../includes/file-system-xpc-lib/src/xproc/file-system-xpc-lib.xpl" />
 	<p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
 	

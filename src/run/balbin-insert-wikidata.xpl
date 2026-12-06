@@ -7,7 +7,7 @@
 	name="inserting-wikidata"
 	version="3.0">
 
-	<p:import href="../xproc/balbin-wikidata.xpl" />
+	<p:import href="../xproc/balbin-wikidata-xpc-lib.xpl" />
 
 	<p:documentation>
 		<xhtml:section xml:lang="en">

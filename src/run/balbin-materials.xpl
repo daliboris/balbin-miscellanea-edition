@@ -12,9 +12,13 @@
 	<p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
 	
 	<p:documentation>
-		<xhtml:section>
-			<xhtml:h2></xhtml:h2>
-			<xhtml:p></xhtml:p>
+		<xhtml:section xml:lang="en">
+			<xhtml:h1>Materials: page images</xhtml:h1>
+			<xhtml:p>Steps for the page images of the printed edition. The pipeline renames the page images in a directory (<xhtml:code>bcm:rename-page-images</xhtml:code>); the directory and the shift of the page numbers are set in the call at the end of the pipeline. The steps <xhtml:code>bcm:get-iiif-manifest</xhtml:code> and <xhtml:code>bcm:get-images-from-iiif</xhtml:code> are not called.</xhtml:p>
+		</xhtml:section>
+		<xhtml:section xml:lang="cs">
+			<xhtml:h1>Materiály: obrázky stran</xhtml:h1>
+			<xhtml:p>Kroky pro obrázky stran tištěného vydání. Pipelina přejmenuje obrázky stran ve složce (<xhtml:code>bcm:rename-page-images</xhtml:code>); složka a posun čísel stran se nastavují ve volání na konci pipeliny. Kroky <xhtml:code>bcm:get-iiif-manifest</xhtml:code> a <xhtml:code>bcm:get-images-from-iiif</xhtml:code> se nevolají.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
    
@@ -35,6 +39,19 @@
 		×××××××××××××××××××××××××××
 	-->
 	<p:declare-step type="bcm:rename-page-images">
+
+		<!-- TODO: the required option start-page is not used (only adding is passed to the stylesheet). Kept for now (2026-12-06). -->
+		<p:documentation>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Rename the page images</xhtml:h2>
+				<xhtml:p>Renames the page images in <xhtml:code>input-directory</xhtml:code>: the new names are computed by <xhtml:code>image-new-name.xsl</xhtml:code>, which shifts the page number in the file name by <xhtml:code>adding</xhtml:code> (<xhtml:code>dxfs:rename</xhtml:code>). Returns the list of the files with the old and new names.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Přejmenování obrázků stran</xhtml:h2>
+				<xhtml:p>Přejmenuje obrázky stran ve složce <xhtml:code>input-directory</xhtml:code>: nové názvy vypočítá <xhtml:code>image-new-name.xsl</xhtml:code>, která posune číslo strany v názvu souboru o hodnotu <xhtml:code>adding</xhtml:code> (<xhtml:code>dxfs:rename</xhtml:code>). Na výstupu je seznam souborů se starými a novými názvy.</xhtml:p>
+			</xhtml:section>
+		</p:documentation>
+
 		<!-- OUTPUT PORTS -->
 		<p:output port="result" primary="true" />
 		
@@ -74,10 +91,15 @@
 	-->
 	<p:declare-step type="bcm:get-iiif-manifest">
 		
+		<!-- TODO: not called anywhere. Kept for now (2026-12-06), together with bcm:get-images-from-iiif. -->
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Get a IIIF manifest</xhtml:h2>
+				<xhtml:p>Downloads the IIIF manifest from <xhtml:code>manifest-url</xhtml:code> and returns it.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Získání manifestu IIIF</xhtml:h2>
+				<xhtml:p>Stáhne manifest IIIF z adresy <xhtml:code>manifest-url</xhtml:code> a vrátí jej.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		
@@ -131,12 +153,17 @@
 		×××××  PIPELINE STEP  ×××××
 		×××××××××××××××××××××××××××
 	-->
-	<p:declare-step type="bcm:get-imaages-from-iiif">
+	<p:declare-step type="bcm:get-images-from-iiif">
 		
+		<!-- TODO: unfinished stub, not called anywhere (renamed from the misspelled bcm:get-imaages-from-iiif, 2026-12-06). The page images are downloaded by balbin-facsimiles.xpl instead; implement or remove. -->
 		<p:documentation>
-			<xhtml:section>
-				<xhtml:h2></xhtml:h2>
-				<xhtml:p></xhtml:p>
+			<xhtml:section xml:lang="en">
+				<xhtml:h2>Get the images from IIIF</xhtml:h2>
+				<xhtml:p>Not implemented: returns the source unchanged. Meant to download the page images listed in a IIIF manifest.</xhtml:p>
+			</xhtml:section>
+			<xhtml:section xml:lang="cs">
+				<xhtml:h2>Získání obrázků z IIIF</xhtml:h2>
+				<xhtml:p>Neimplementováno: vrátí vstup beze změny. Má stahovat obrázky stran uvedené v manifestu IIIF.</xhtml:p>
 			</xhtml:section>
 		</p:documentation>
 		

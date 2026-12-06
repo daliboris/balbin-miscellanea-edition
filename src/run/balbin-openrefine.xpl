@@ -6,9 +6,13 @@
 
 	
 	<p:documentation>
+		<xhtml:section xml:lang="en">
+			<xhtml:h2>Redacted entities</xhtml:h2>
+			<xhtml:p>Finds in the redacted version of the text (port <xhtml:code>redaction</xhtml:code>) the entities defined in the first version of the text (port <xhtml:code>source</xhtml:code>, the version used for the annotation) with <xhtml:code>src/xquery/find-original-entity.xquery</xhtml:code>, and stores the pairs in <xhtml:code>text/output/open-refine/paired-2.xml</xhtml:code> of <xhtml:code>local/edition</xhtml:code>. The files are set in the ports of the pipeline.</xhtml:p>
+		</xhtml:section>
 		<xhtml:section xml:lang="cs">
 			<xhtml:h2>Zredigované entity</xhtml:h2>
-			<xhtml:p>V redigované verzi textu najde entity, které jsou definovány v první verzi textu (a které slouži pro anotaci).</xhtml:p>
+			<xhtml:p>V redigované verzi textu (port <xhtml:code>redaction</xhtml:code>) najde entity, které jsou definovány v první verzi textu (port <xhtml:code>source</xhtml:code>, verze, která sloužila pro anotaci), pomocí <xhtml:code>src/xquery/find-original-entity.xquery</xhtml:code> a dvojice uloží do <xhtml:code>text/output/open-refine/paired-2.xml</xhtml:code> ve složce <xhtml:code>local/edition</xhtml:code>. Soubory se nastavují v portech pipeliny.</xhtml:p>
 		</xhtml:section>
 	</p:documentation>
    

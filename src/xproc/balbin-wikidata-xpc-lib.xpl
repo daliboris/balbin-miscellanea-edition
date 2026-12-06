@@ -10,9 +10,13 @@
  <p:import href="../includes/log-xpc-lib/src/xproc/log-xpc-lib.xpl" />
 
  <p:documentation>
-  <xhtml:section>
-   <xhtml:h1></xhtml:h1>
-   <xhtml:p></xhtml:p>
+  <xhtml:section xml:lang="en">
+   <xhtml:h1>Wikidata and the registers of entities</xhtml:h1>
+   <xhtml:p>Steps for the entities annotated in OpenRefine: downloading the Wikidata records (<xhtml:code>bne:get-wikidata</xhtml:code>) and converting them to TEI (<xhtml:code>bne:wikidata-to-tei</xhtml:code>), collecting the rows of the OpenRefine exports with their keys (<xhtml:code>bne:collect-open-refine-items</xhtml:code>), TEI entities for rows without a Wikidata record (<xhtml:code>bne:make-local-entities</xhtml:code>), inserting the keys into the edition (<xhtml:code>bne:insert-wikidata-to-edition</xhtml:code>) and carrying them over to a newer version of the edition (<xhtml:code>bne:map-entity-ids</xhtml:code>, <xhtml:code>bne:insert-keys-from-maps</xhtml:code>). Used by <xhtml:code>src/run/balbin-insert-wikidata.xpl</xhtml:code>, <xhtml:code>src/run/balbin-transfer-wikidata.xpl</xhtml:code> and <xhtml:code>src/run/balbin-openrefine-to-tei.xpl</xhtml:code>.</xhtml:p>
+  </xhtml:section>
+  <xhtml:section xml:lang="cs">
+   <xhtml:h1>Wikidata a rejstříky entit</xhtml:h1>
+   <xhtml:p>Kroky pro entity anotované v OpenRefine: stažení záznamů z Wikidat (<xhtml:code>bne:get-wikidata</xhtml:code>) a jejich převod do TEI (<xhtml:code>bne:wikidata-to-tei</xhtml:code>), shromáždění řádků exportů z OpenRefine s klíči (<xhtml:code>bne:collect-open-refine-items</xhtml:code>), entity TEI pro řádky bez záznamu ve Wikidatech (<xhtml:code>bne:make-local-entities</xhtml:code>), vložení klíčů do edice (<xhtml:code>bne:insert-wikidata-to-edition</xhtml:code>) a jejich přenos do novější verze edice (<xhtml:code>bne:map-entity-ids</xhtml:code>, <xhtml:code>bne:insert-keys-from-maps</xhtml:code>). Používají je <xhtml:code>src/run/balbin-insert-wikidata.xpl</xhtml:code>, <xhtml:code>src/run/balbin-transfer-wikidata.xpl</xhtml:code> a <xhtml:code>src/run/balbin-openrefine-to-tei.xpl</xhtml:code>.</xhtml:p>
   </xhtml:section>
  </p:documentation>
  
@@ -23,9 +27,13 @@
  -->
  <p:declare-step type="bne:get-wikidata" name="getting-wikidata">
   <p:documentation>
+   <xhtml:section xml:lang="en">
+    <xhtml:h2>Get Wikidata</xhtml:h2>
+    <xhtml:p>For the rows of an OpenRefine export (JSON on the source port, array <xhtml:code>rows</xhtml:code>) with a <xhtml:code>WikidataID</xhtml:code> downloads the Wikidata record as JSON into <xhtml:code>{main-output-directory}/json</xhtml:code> and stores it as XML in <xhtml:code>{main-output-directory}/xml</xhtml:code>; files that already exist are not downloaded again. Returns the list of distinct items (<xhtml:code>bne:items</xhtml:code>).</xhtml:p>
+   </xhtml:section>
    <xhtml:section xml:lang="cs">
     <xhtml:h2>Získat Wikidata</xhtml:h2>
-    <xhtml:p>Ze seznamu zpracovaných položek (pomocí OpenRefine) získá jejich metadata na základě přiřazeného identifikátoru.</xhtml:p>
+    <xhtml:p>Pro řádky exportu z OpenRefine (JSON na vstupu, pole <xhtml:code>rows</xhtml:code>) s hodnotou <xhtml:code>WikidataID</xhtml:code> stáhne záznam z Wikidat ve formátu JSON do <xhtml:code>{main-output-directory}/json</xhtml:code> a uloží jej jako XML do <xhtml:code>{main-output-directory}/xml</xhtml:code>; existující soubory se znovu nestahují. Na výstupu je seznam různých položek (<xhtml:code>bne:items</xhtml:code>).</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -129,9 +137,13 @@
  <p:declare-step type="bne:wikidata-to-tei">
   
   <p:documentation>
-   <xhtml:section>
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+   <xhtml:section xml:lang="en">
+    <xhtml:h2>Wikidata record to TEI</xhtml:h2>
+    <xhtml:p>Converts a Wikidata record (XML from <xhtml:code>bne:get-wikidata</xhtml:code>) to a TEI entity (<xhtml:code>wikidata-xml-to-tei.xsl</xhtml:code>) and puts its elements into the order required by TEI (<xhtml:code>tei-fix-element-order.xsl</xhtml:code>).</xhtml:p>
+   </xhtml:section>
+   <xhtml:section xml:lang="cs">
+    <xhtml:h2>Záznam z Wikidat do TEI</xhtml:h2>
+    <xhtml:p>Převede záznam z Wikidat (XML z kroku <xhtml:code>bne:get-wikidata</xhtml:code>) na entitu TEI (<xhtml:code>wikidata-xml-to-tei.xsl</xhtml:code>) a seřadí její elementy v pořadí, které vyžaduje TEI (<xhtml:code>tei-fix-element-order.xsl</xhtml:code>).</xhtml:p>
    </xhtml:section>
   </p:documentation>
   

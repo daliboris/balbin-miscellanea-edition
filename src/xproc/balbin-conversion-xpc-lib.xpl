@@ -17,12 +17,12 @@
 
 <p:documentation>
  <xhtml:section xml:lang="en">
-  <xhtml:h1></xhtml:h1>
-  <xhtml:p></xhtml:p>
+  <xhtml:h1>Conversion of the translation</xhtml:h1>
+  <xhtml:p>Steps converting the translation DOCX files to TEI (<xhtml:code>bcl:docx-to-xml</xhtml:code>, <xhtml:code>bcl:translation-xml-to-tei</xhtml:code>), merging the chapters into one document (<xhtml:code>bcl:merge-chapters</xhtml:code>) and deriving the other formats from it (<xhtml:code>bcl:change-format</xhtml:code>). Used by <xhtml:code>src/run/balbin-conversion.xpl</xhtml:code> and <xhtml:code>src/run/local.open-refine.xpl</xhtml:code> (local, not versioned).</xhtml:p>
  </xhtml:section>
  <xhtml:section xml:lang="cs">
-  <xhtml:h1></xhtml:h1>
-  <xhtml:p></xhtml:p>
+  <xhtml:h1>Transformace překladu</xhtml:h1>
+  <xhtml:p>Kroky, které převádějí soubory DOCX s překladem do TEI (<xhtml:code>bcl:docx-to-xml</xhtml:code>, <xhtml:code>bcl:translation-xml-to-tei</xhtml:code>), slučují kapitoly do jednoho dokumentu (<xhtml:code>bcl:merge-chapters</xhtml:code>) a odvozují z něj další formáty (<xhtml:code>bcl:change-format</xhtml:code>). Používají je <xhtml:code>src/run/balbin-conversion.xpl</xhtml:code> a <xhtml:code>src/run/local.open-refine.xpl</xhtml:code> (lokální, neverzovaná).</xhtml:p>
  </xhtml:section>
 </p:documentation>
  
@@ -30,12 +30,12 @@
 
    <p:documentation>
     <xhtml:section xml:lang="en">
-     <xhtml:h2></xhtml:h2>
-     <xhtml:p></xhtml:p>
+     <xhtml:h2>DOCX to XML</xhtml:h2>
+     <xhtml:p>Converts a DOCX document to simple XML with <xhtml:code>dxd:docx-to-xml</xhtml:code> (tracked changes accepted, direct formatting kept, markup cleaned), fixes the element names (<xhtml:code>xml-fix-element-names.xsl</xhtml:code>) and replaces the non-breaking spaces (<xhtml:code>xtxt:replace-non-break-space</xhtml:code>).</xhtml:p>
     </xhtml:section>
     <xhtml:section xml:lang="cs">
-     <xhtml:h2></xhtml:h2>
-     <xhtml:p></xhtml:p>
+     <xhtml:h2>DOCX do XML</xhtml:h2>
+     <xhtml:p>Převede dokument DOCX do jednoduchého XML pomocí <xhtml:code>dxd:docx-to-xml</xhtml:code> (revize přijaté, přímé formátování zachované, značkování vyčištěné), opraví názvy elementů (<xhtml:code>xml-fix-element-names.xsl</xhtml:code>) a nahradí nezlomitelné mezery (<xhtml:code>xtxt:replace-non-break-space</xhtml:code>).</xhtml:p>
     </xhtml:section>
    </p:documentation>
   
@@ -57,7 +57,7 @@
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="1" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/xml-fix-element-names.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/xml-fix-element-names.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="5" />
   
@@ -67,7 +67,18 @@
  </p:declare-step>
  
  <p:declare-step type="bcl:translation-xml-to-tei" name="translating-xml-to-tei">
-  <p:documentation></p:documentation>
+  <p:documentation>
+   <xhtml:section xml:lang="en">
+    <xhtml:h2>XML of the translation to TEI</xhtml:h2>
+    <xhtml:p>Converts the XML of a translation DOCX to TEI. <xhtml:code>translation-xml-to-tei.xsl</xhtml:code> creates the TEI document (the header comes from <xhtml:code>src/data/miscellanea-decas-2.liber-1.xml</xhtml:code>); a chain of stylesheets in <xhtml:code>src/xslt/conversion/</xhtml:code> then refines it: line and page breaks, labels, marginal notes, bibliography, references to the facsimiles, headings, title page and front matter, names of persons and other entities, punctuation, additions, <xhtml:code>@xml:id</xhtml:code> and <xhtml:code>@xml:space</xhtml:code>.</xhtml:p>
+    <xhtml:p>The order of the stylesheets matters. When <xhtml:code>debug-path</xhtml:code> is set, each stylesheet stores its result in <xhtml:code>translation-xml-to-tei</xhtml:code> of the debug directory, numbered by the step. The option <xhtml:code>starting-chapter</xhtml:code> is the number of the first chapter, used for the generated <xhtml:code>@xml:id</xhtml:code> values.</xhtml:p>
+   </xhtml:section>
+   <xhtml:section xml:lang="cs">
+    <xhtml:h2>XML překladu do TEI</xhtml:h2>
+    <xhtml:p>Převede XML z dokumentu DOCX s překladem do TEI. <xhtml:code>translation-xml-to-tei.xsl</xhtml:code> vytvoří dokument TEI (hlavička pochází z <xhtml:code>src/data/miscellanea-decas-2.liber-1.xml</xhtml:code>); řetěz šablon ze složky <xhtml:code>src/xslt/conversion/</xhtml:code> jej pak upravuje: zalomení řádků a stran, návěští, marginální poznámky, bibliografie, odkazy na faksimile, nadpisy, titulní strana a úvodní část, jména osob a další entity, interpunkce, doplňky, <xhtml:code>@xml:id</xhtml:code> a <xhtml:code>@xml:space</xhtml:code>.</xhtml:p>
+    <xhtml:p>Na pořadí šablon záleží. Je-li zadána volba <xhtml:code>debug-path</xhtml:code>, každá šablona uloží svůj výsledek do podsložky <xhtml:code>translation-xml-to-tei</xhtml:code> ladicí složky, očíslovaný podle kroku. Volba <xhtml:code>starting-chapter</xhtml:code> je číslo první kapitoly, z něhož se tvoří hodnoty <xhtml:code>@xml:id</xhtml:code>.</xhtml:p>
+   </xhtml:section>
+  </p:documentation>
   
   <!-- INTPUT PORTS -->
   <p:input  port="source" primary="true"/>
@@ -103,81 +114,84 @@
   </p:identity>
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/translation-xml-to-tei.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/translation-xml-to-tei.xsl" />
    <p:with-option name="parameters" select="map {'document-id' : 'miscellanea-decas-2.liber-1' }" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="1" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-lb.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-lb.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="2" />
 
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-merge-following-seg.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-merge-following-seg.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="3" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/../xslt/tei-remove-empty-elements.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-remove-empty-elements.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="4" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-fix-text.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-fix-text.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="5" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-fix-hi.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-fix-hi.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="10" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-label.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-label.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="15" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-label.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-label.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="16" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-label-equal-sign.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-label-equal-sign.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="17" />
 
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-pb.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-pb.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="18" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-change-marginal-note.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-change-marginal-note.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="19" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-bibl.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-bibl.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="20" />
   
+  <!-- TODO: switched off; the stylesheet tei-add-bibl-ed.xsl does not exist in the repository (anymore).
+       Kept for now (2026-12-06); remove the block, or restore the stylesheet, when it is clear whether
+       editions of the cited works should be tagged. -->
   <!-- 
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-bibl-ed.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-bibl-ed.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="25" />
   -->
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-whitespace.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-whitespace.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="30" />
   
 
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-facs.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-facs.xsl" />
    <p:with-option name="parameters" select="map {
     'pb-n-regex' : '^(\d+)(\*)?$',
     'pb-n-suffix-regex' : '\*' ,
@@ -191,68 +205,68 @@
   
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-group-heads.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-group-heads.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="45" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-separate-titlePage.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-separate-titlePage.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="50" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-front.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-front.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="55" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-simplify-body.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-simplify-body.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="60" />
 
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-names.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-names.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="65" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-split-persNames.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-split-persNames.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="70" />
   
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-dot.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-dot.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="75" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-move-comma.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-move-comma.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="80" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-fix-equal-sign-label.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-fix-equal-sign-label.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="85" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-remove-empty-elements.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-remove-empty-elements.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="90" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-merge-following-entities.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-merge-following-entities.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="95" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-identify-additions.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-identify-additions.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="100" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-add-xml-id.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-add-xml-id.xsl" />
    <p:with-option name="parameters" select="map {
     'starting-chapter' : $starting-chapter 
     }" 
@@ -261,7 +275,7 @@
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="105" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-fix-xml-space.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/conversion/tei-fix-xml-space.xsl" />
   </p:xslt>
   <xlog:store output-directory="{$debug-output-directory}" base-uri="{$base-uri}" file-name="{$file-stem}.xml" debug="{$debug}" step="110" />
   
@@ -272,12 +286,12 @@
   
    <p:documentation>
     <xhtml:section xml:lang="en">
-     <xhtml:h2></xhtml:h2>
-     <xhtml:p></xhtml:p>
+     <xhtml:h2>Merge the chapters</xhtml:h2>
+     <xhtml:p>Merges the TEI documents of the chapters (sequence on the source port) into one document: the content of all <xhtml:code>tei:body</xhtml:code> elements goes into the body of the first document. Then it removes repeated page breaks (<xhtml:code>fix-multiple-pbs.xsl</xhtml:code>), adds <xhtml:code>tei:facsimile</xhtml:code> from the port <xhtml:code>facsimiles</xhtml:code> (<xhtml:code>tei-add-facsimile.xsl</xhtml:code>), sets <xhtml:code>@xml:id</xhtml:code> (option <xhtml:code>id</xhtml:code>) and adds the subtitle (option <xhtml:code>subtitle</xhtml:code>).</xhtml:p>
     </xhtml:section>
     <xhtml:section xml:lang="cs">
-     <xhtml:h2></xhtml:h2>
-     <xhtml:p></xhtml:p>
+     <xhtml:h2>Sloučení kapitol</xhtml:h2>
+     <xhtml:p>Sloučí dokumenty TEI jednotlivých kapitol (sekvence na vstupu) do jednoho dokumentu: obsah všech elementů <xhtml:code>tei:body</xhtml:code> vloží do těla prvního dokumentu. Potom odstraní opakovaná zalomení stran (<xhtml:code>fix-multiple-pbs.xsl</xhtml:code>), doplní <xhtml:code>tei:facsimile</xhtml:code> z portu <xhtml:code>facsimiles</xhtml:code> (<xhtml:code>tei-add-facsimile.xsl</xhtml:code>), nastaví <xhtml:code>@xml:id</xhtml:code> (volba <xhtml:code>id</xhtml:code>) a přidá podtitul (volba <xhtml:code>subtitle</xhtml:code>).</xhtml:p>
     </xhtml:section>
    </p:documentation>
   
@@ -352,12 +366,12 @@
   
   <p:documentation>
    <xhtml:section xml:lang="en">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Derive the other formats</xhtml:h2>
+    <xhtml:p>Derives the selected formats (<xhtml:code>target-format</xhtml:code>; empty = all) from the merged TEI and stores them in subdirectories of <xhtml:code>output-directory</xhtml:code> under the name <xhtml:code>file-name</xhtml:code>: <xhtml:code>jinn-tap</xhtml:code> (<xhtml:code>bcl:for-jinn-tap</xhtml:code>), <xhtml:code>annotation</xhtml:code> (<xhtml:code>bcl:for-annotation</xhtml:code>), <xhtml:code>open-refine</xhtml:code> (<xhtml:code>bcl:for-open-refine</xhtml:code>, plus the lists of entities by type in <xhtml:code>open-refine/{chapters}/*.txt</xhtml:code>) and <xhtml:code>text</xhtml:code> (plain text, <xhtml:code>bcl:for-plain-text</xhtml:code>; written when <xhtml:code>annotation</xhtml:code> is selected). The result port returns the document of the last derived format.</xhtml:p>
    </xhtml:section>
    <xhtml:section xml:lang="cs">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Odvození dalších formátů</xhtml:h2>
+    <xhtml:p>Odvodí ze sloučeného TEI zvolené formáty (<xhtml:code>target-format</xhtml:code>; prázdná hodnota = všechny) a uloží je do podsložek složky <xhtml:code>output-directory</xhtml:code> pod názvem <xhtml:code>file-name</xhtml:code>: <xhtml:code>jinn-tap</xhtml:code> (<xhtml:code>bcl:for-jinn-tap</xhtml:code>), <xhtml:code>annotation</xhtml:code> (<xhtml:code>bcl:for-annotation</xhtml:code>), <xhtml:code>open-refine</xhtml:code> (<xhtml:code>bcl:for-open-refine</xhtml:code> a k tomu seznamy entit podle typu v <xhtml:code>open-refine/{chapters}/*.txt</xhtml:code>) a <xhtml:code>text</xhtml:code> (prostý text, <xhtml:code>bcl:for-plain-text</xhtml:code>; zapisuje se při volbě <xhtml:code>annotation</xhtml:code>). Na výstupu je dokument posledního odvozeného formátu.</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -426,6 +440,9 @@
    </p:identity>
   </p:if>
   
+  <!-- TODO: the plain text is written when 'annotation' is selected, although the option allows 'plain-text'
+       (callers in this repository never pass 'plain-text'). Kept as it is (2026-12-06); decide whether the test
+       should be $target-format = ('plain-text'). -->
   <p:if test="empty($target-format) or $target-format = ('annotation')">
    <bcl:for-plain-text>
     <p:with-input port="source" pipe="source@changing-format" />
@@ -440,12 +457,12 @@
  <p:declare-step type="bcl:for-jinn-tap" name="for-jinn-tap" visibility="private">
   <p:documentation>
    <xhtml:section xml:lang="en">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>TEI for JinnTap</xhtml:h2>
+    <xhtml:p>Transforms the TEI for the editor JinnTap (<xhtml:code>tei-to-jinn-tap.xsl</xhtml:code>).</xhtml:p>
    </xhtml:section>
    <xhtml:section xml:lang="cs">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>TEI pro JinnTap</xhtml:h2>
+    <xhtml:p>Upraví TEI pro editor JinnTap (<xhtml:code>tei-to-jinn-tap.xsl</xhtml:code>).</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -465,7 +482,7 @@
   <p:variable name="debug-output-directory" select="concat($debug-path, '/for-jinn-tap')" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-to-jinn-tap.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/export/tei-to-jinn-tap.xsl" />
   </p:xslt>
   
  </p:declare-step>
@@ -473,12 +490,12 @@
  <p:declare-step type="bcl:for-plain-text" name="for-plain-text" visibility="private">
   <p:documentation>
    <xhtml:section xml:lang="en">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Plain text</xhtml:h2>
+    <xhtml:p>Transforms the TEI to plain text (<xhtml:code>tei-to-plain-text.xsl</xhtml:code>).</xhtml:p>
    </xhtml:section>
    <xhtml:section xml:lang="cs">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Prostý text</xhtml:h2>
+    <xhtml:p>Převede TEI na prostý text (<xhtml:code>tei-to-plain-text.xsl</xhtml:code>).</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -498,7 +515,7 @@
   <p:variable name="debug-output-directory" select="concat($debug-path, '/for-jinn-tap')" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-to-plain-text.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/export/tei-to-plain-text.xsl" />
   </p:xslt>
   
  </p:declare-step>
@@ -507,12 +524,12 @@
   
   <p:documentation>
    <xhtml:section xml:lang="en">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>TEI for annotation</xhtml:h2>
+    <xhtml:p>Returns the document unchanged; a placeholder for adjustments of the TEI for the annotation.</xhtml:p>
    </xhtml:section>
    <xhtml:section xml:lang="cs">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>TEI pro anotaci</xhtml:h2>
+    <xhtml:p>Vrátí dokument beze změny; místo pro budoucí úpravy TEI pro anotaci.</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -534,12 +551,12 @@
  <p:declare-step type="bcl:for-open-refine" name="for-open-refine" visibility="private">
   <p:documentation>
    <xhtml:section xml:lang="en">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Data for OpenRefine</xhtml:h2>
+    <xhtml:p>Makes the list of entities with their context in the text and links to the web application (<xhtml:code>tei-to-open-refine.xsl</xhtml:code>; options <xhtml:code>web-app-url</xhtml:code> and <xhtml:code>file-name</xhtml:code>, the name of the edition file in the application).</xhtml:p>
    </xhtml:section>
    <xhtml:section xml:lang="cs">
-    <xhtml:h2></xhtml:h2>
-    <xhtml:p></xhtml:p>
+    <xhtml:h2>Data pro OpenRefine</xhtml:h2>
+    <xhtml:p>Vytvoří seznam entit s jejich kontextem v textu a odkazy do webové aplikace (<xhtml:code>tei-to-open-refine.xsl</xhtml:code>; volby <xhtml:code>web-app-url</xhtml:code> a <xhtml:code>file-name</xhtml:code>, název souboru edice v aplikaci).</xhtml:p>
    </xhtml:section>
   </p:documentation>
   
@@ -561,7 +578,7 @@
   <p:variable name="debug-output-directory" select="concat($debug-path, '/for-open-refine')" />
   
   <p:xslt>
-   <p:with-input port="stylesheet" href="../xslt/tei-to-open-refine.xsl" />
+   <p:with-input port="stylesheet" href="../xslt/export/tei-to-open-refine.xsl" />
    <p:with-option name="parameters" select="map {
     'base-url' : $web-app-url,
     'file-name' : $file-name

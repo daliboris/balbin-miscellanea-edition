@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: not used by any pipeline (step bcl:translation-xml-to-tei uses tei-remove-empty-elements.xsl).
+  Kept for now (2026-12-06); remove it, or add it to the conversion chain, after checking whether empty
+  tei:seg elements still occur in the output. -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
  xmlns:xs="http://www.w3.org/2001/XMLSchema"
  xmlns:math="http://www.w3.org/2005/xpath-functions/math"
