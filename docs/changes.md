@@ -1,12 +1,24 @@
 # Changes
 
+## 2026-12-06 – Editors' review of Animadversiones ad clypeos
+
+- **Request:** run the editors' review (`docs/revision.md`) on
+  `Balbin_Animadversiones-ad-clypeos_2026_1130_vecer.docx`.
+- **What:** book data in `src/python/revision/books/animadversiones/` (findings, bibliography, overview texts;
+  internal, not in the repository); outputs in `revision/Animadversiones/`. `src/python/revision/books/` is now
+  git-ignored and the data of `misc-ii-2` were removed from the commit that introduced the scripts (not yet pushed).
+  `verify_texts.py` now rejects only the changes of the dots stage, and the dots chapter of the overview
+  (`report.js`) no longer contains text specific to Liber II.
+- **Why:** the DOCX contains unaccepted tracked changes of the editors, so the old check (reject all changes)
+  reported a false difference; the overview printed Liber II margin-note examples for every book.
+
 ## 2026-11-30 – Scripts for the editors' review of the translation
 
 - **Request:** apply the proofreading procedure used for `MM_II_00-19_po_korr_2026_1106_BL.docx` to
   `MISC_II_2_pars I-IV_upr_MH_2026_1128_new_clean.docx`, then keep the scripts and describe them.
 - **What:** new folder `src/python/revision/` (Python scripts with `lxml`, DOCX generators in Node.js with `docx`),
-  book data in `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`), launchers
-  `src/run/revision.{ps1,sh}` with stages `setup text dots review bib verify`, description in `docs/revision.md`;
+  book data in `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`; internal,
+  git-ignored), launchers `src/run/revision.{ps1,sh}` with stages `setup text dots review bib verify`, description in `docs/revision.md`;
   `.gitignore` ignores `src/python/revision/node_modules/` and `__pycache__/`.
 - **Why:** the scripts of the first two review rounds (Liber I, November 2026) lived only in session scratch
   directories and were lost; they had to be recovered from session transcripts. Book-specific content (findings,

@@ -1,13 +1,25 @@
-<!-- source-version: 2026-11-30T16:24:36 -->
+<!-- source-version: 2026-12-06T13:28:20 -->
 # Změny
+
+## 2026-12-06 – redakční kontrola Animadversiones ad clypeos
+
+- **Požadavek:** provést redakční kontrolu (`docs/revision.md`) dokumentu
+  `Balbin_Animadversiones-ad-clypeos_2026_1130_vecer.docx`.
+- **Co:** data knihy v `src/python/revision/books/animadversiones/` (nálezy, bibliografie, texty přehledu; interní,
+  nejsou v repozitáři); výstupy v `revision/Animadversiones/`. `src/python/revision/books/` je nyní ignorovaná
+  gitem a data `misc-ii-2` byla odstraněna z commitu, který skripty přidal (dosud neodeslaného). `verify_texts.py` nyní
+  odmítá jen změny z fáze teček a kapitola o tečkách v přehledu (`report.js`) už neobsahuje text specifický pro
+  Liber II.
+- **Proč:** DOCX obsahuje nepřijaté sledované změny redakce, takže dřívější kontrola (odmítnout všechny změny)
+  hlásila falešný rozdíl; přehled vypisoval příklady marginálií z Liber II u každé knihy.
 
 ## 2026-11-30 – skripty pro redakční kontrolu překladu
 
 - **Požadavek:** použít postup korektur z `MM_II_00-19_po_korr_2026_1106_BL.docx` na
   `MISC_II_2_pars I-IV_upr_MH_2026_1128_new_clean.docx`, potom skripty uložit a popsat.
 - **Co:** nová složka `src/python/revision/` (skripty v Pythonu s `lxml`, generátory DOCX v Node.js s `docx`), data
-  knihy v `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`), spouštěče
-  `src/run/revision.{ps1,sh}` s fázemi `setup text dots review bib verify`, popis v `docs/revision.md`;
+  knihy v `src/python/revision/books/misc-ii-2/` (`book.json`, `findings.py`, `bib_spec.py`; interní, ignorovaná
+  gitem), spouštěče `src/run/revision.{ps1,sh}` s fázemi `setup text dots review bib verify`, popis v `docs/revision.md`;
   `.gitignore` ignoruje `src/python/revision/node_modules/` a `__pycache__/`.
 - **Proč:** skripty prvních dvou kol kontroly (Liber I, listopad 2026) byly jen v pracovních adresářích sezení
   a ztratily se; musely se obnovit z přepisů sezení. Obsah specifický pro knihu (nálezy, bibliografie, texty

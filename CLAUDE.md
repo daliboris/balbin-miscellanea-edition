@@ -81,7 +81,8 @@ Regenerate pipeline documentation (`doc/README.{md,html,xml}`, generated – don
   see `docs/conversion-check.md`.
 - `src/python/revision/` (launchers `src/run/revision.{ps1,sh}`) – editors' review of a translation DOCX:
   copy with Word comments, footnote periods as tracked changes, overview and table of cited literature
-  (Python + `lxml`, Node.js + `docx`); book data in `books/<book>/`; see `docs/revision.md`.
+  (Python + `lxml`, Node.js + `docx`); book data in `books/<book>/` (internal, git-ignored); see
+  `docs/revision.md`.
 - `src/data/` – project inputs (facsimile list, NLP config, ranges for inserting Wikidata keys);
   `src/etalon/` – reference outputs; `src/tests/` – ad-hoc inputs for reproducing issues (no automated suite).
 - `docs/` – `conversion-check.md`, `revision.md`, `changes.md` (behaviour changes), `gotchas.md` (pitfalls, e.g. DOCX vs. TEI

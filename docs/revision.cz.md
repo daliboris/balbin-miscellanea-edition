@@ -1,11 +1,12 @@
-<!-- source-version: 2026-11-30T16:23:02 -->
+<!-- source-version: 2026-12-06T13:28:20 -->
 # Redakční kontrola překladu (korektury)
 
 Nástroje pro kontrolu DOCX s překladem před konverzí: z celého přečteného textu vzniknou nálezy (pravopis,
 gramatika, typografie, jednotnost poznámek, věcné pochybnosti) a z nich dokumenty pro redaktory. Samotný text
 překladu se nikdy nemění: výstupy jsou kopie s komentáři Wordu nebo se sledovanými změnami a samostatné přehledové
-dokumenty. Použito pro Liber I, kapitoly 00–19 (listopad 2026, výstupy v `revision/MM_II/`) a Liber II, části I–IV
-(`revision/MISC_II_2/`, 30. 11. 2026).
+dokumenty. Použito pro Liber I, kapitoly 00–19 (listopad 2026, výstupy v `revision/MM_II/`), Liber II, části I–IV
+(`revision/MISC_II_2/`, 30. 11. 2026) a *Animadversiones ad clypeos* (kniha `animadversiones`,
+`revision/Animadversiones/`, 6. 12. 2026).
 
 ## Výstupy
 
@@ -26,7 +27,8 @@ textu a komentář začíná „Pozn. n, úsek „…“:“.
 
 1. Jednou `./revision.ps1 -Stage setup` (Python venv s `lxml` v `_/revision-venv`, balíček Node `docx`
    v `src/python/revision/node_modules`; potřebuje Python 3 a Node.js).
-2. Vytvořit `src/python/revision/books/<kniha>/` s `book.json` (zkopírovat `misc-ii-2` a upravit).
+2. Vytvořit `src/python/revision/books/<kniha>/` s `book.json` (zkopírovat `misc-ii-2` a upravit). Data knihy
+   obsahují nálezy, které jsou interní pro redakci: `books/` je ignorovaná gitem a nesmí se commitovat.
 3. `./revision.ps1 -Docx <soubor.docx> -Book <kniha> -Stage text` zapíše `_/revision/<kniha>/docx_text.txt`
    (hlavní text s vloženými poznámkami `⟦n: …⟧`, značky stran `[n]`) a `notes_markup.txt` (poznámky s kurzívou jako
    `*…*`).
@@ -72,6 +74,6 @@ Bash: `./revision.sh -d <soubor.docx> -b <kniha> [-o adresář] [-w adresář] [
 | `prep_report.py`, `report.js` | data a DOCX přehledu |
 | `dots.py` | tečky v poznámkách jako sledované změny |
 | `bib_build.py`, `bib.js` | tabulka literatury |
-| `verify_texts.py` | kopie s komentáři má stejný text; kopie s tečkami se po odmítnutí změn shoduje s originálem a po přijetí se liší jen tečkami |
+| `verify_texts.py` | kopie s komentáři má stejný text; kopie s tečkami se po odmítnutí vlastních změn shoduje s originálem a po přijetí se liší jen tečkami (sledované změny, které už jsou v originálu, se berou jako přijaté) |
 
 Mezivýsledky jsou v `_/revision/<kniha>/` (ignorováno gitem).

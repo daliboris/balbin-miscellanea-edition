@@ -4,7 +4,8 @@ Tools for reviewing a translation DOCX before it is converted: a full reading of
 (spelling, grammar, typography, consistency of the notes, factual doubts), which are turned into documents for the
 editors. The text of the translation itself is never changed: the outputs are copies with Word comments or tracked
 changes, and separate overview documents. Used for Liber I, chapters 00–19 (November 2026, outputs in
-`revision/MM_II/`) and Liber II, parts I–IV (`revision/MISC_II_2/`, 2026-11-30).
+`revision/MM_II/`), Liber II, parts I–IV (`revision/MISC_II_2/`, 2026-11-30) and *Animadversiones ad clypeos*
+(book `animadversiones`, `revision/Animadversiones/`, 2026-12-06).
 
 ## Outputs
 
@@ -25,7 +26,8 @@ main text and the comment starts with „Pozn. n, úsek „…“:“.
 
 1. `./revision.ps1 -Stage setup` once (Python venv with `lxml` in `_/revision-venv`, Node package `docx` in
    `src/python/revision/node_modules`; needs Python 3 and Node.js).
-2. Create `src/python/revision/books/<book>/` with `book.json` (copy `misc-ii-2` and adapt it).
+2. Create `src/python/revision/books/<book>/` with `book.json` (copy `misc-ii-2` and adapt it). The book data
+   contain the findings, which are internal to the editors: `books/` is git-ignored and must not be committed.
 3. `./revision.ps1 -Docx <file.docx> -Book <book> -Stage text` writes `_/revision/<book>/docx_text.txt` (body text
    with footnotes inlined as `⟦n: …⟧`, page markers `[n]`) and `notes_markup.txt` (footnotes with italics as
    `*…*`).
@@ -71,6 +73,6 @@ Bash: `./revision.sh -d <file.docx> -b <book> [-o dir] [-w dir] [-f] text all`.
 | `prep_report.py`, `report.js` | data and DOCX of the overview |
 | `dots.py` | footnote periods as tracked changes |
 | `bib_build.py`, `bib.js` | literature table |
-| `verify_texts.py` | the commented copy has the same text; the dots copy equals the original when changes are rejected and differs only in periods when they are accepted |
+| `verify_texts.py` | the commented copy has the same text; the dots copy equals the original when its own changes are rejected and differs only in periods when they are accepted (tracked changes already in the original count as accepted) |
 
 Intermediate files are in `_/revision/<book>/` (git-ignored).

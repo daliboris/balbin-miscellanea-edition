@@ -1,4 +1,4 @@
-<!-- source-version: 2026-11-30T16:23:30 -->
+<!-- source-version: 2026-12-06T13:28:20 -->
 # CLAUDE.md
 
 Tento soubor obsahuje pokyny pro Claude Code (claude.ai/code) pro práci s kódem v tomto repozitáři.
@@ -80,7 +80,7 @@ Dokumentaci pipeline (`doc/README.{md,html,xml}`, generovaná – needitovat ru�
   `docs/conversion-check.md`.
 - `src/python/revision/` (spouštěče `src/run/revision.{ps1,sh}`) – redakční kontrola DOCX s překladem: kopie
   s komentáři Wordu, tečky v poznámkách jako sledované změny, přehled a tabulka citované literatury (Python + `lxml`,
-  Node.js + `docx`); data knihy v `books/<kniha>/`; viz `docs/revision.md`.
+  Node.js + `docx`); data knihy v `books/<kniha>/` (interní, ignorovaná gitem); viz `docs/revision.md`.
 - `src/data/` – vstupy projektu (seznam faksimilí, konfigurace NLP, rozsahy pro vkládání klíčů z Wikidat); `src/etalon/` – referenční výstupy;
   `src/tests/` – příležitostné vstupy pro reprodukci chyb (žádná automatická sada).
 - `docs/` – `conversion-check.md`, `revision.md`, `changes.md` (změny chování), `gotchas.md` (úskalí, např. číslování poznámek
