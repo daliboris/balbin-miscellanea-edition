@@ -77,3 +77,20 @@
   z Kácova) is both a person and a noble house (checked 2026-11-29). The duplicates come from the OpenRefine
   exports (the same Wikidata item in two rows or two entity types); fix them there or in the registers before
   validating the full document.
+- **Relative paths in launch scripts:** paths passed to a pipeline (`-option:…`, script parameters such as
+  `-DebugPath`, `-OutputDirectory`) are resolved by the pipeline against its own location (`src/run/`), not
+  against the current directory; paths given to the Python launchers are relative to the current directory. The
+  scripts therefore must not `cd`: a changed working directory would silently change the meaning of the paths
+  typed by the user.
+- **Paths in `src/data/*.xml` configurations are relative to their `xml:base`** (`../../../local/edition/`);
+  `base-uri(/*)` returns that directory, not the configuration file (use `p:document-property(/, 'base-uri')`
+  for messages).
+- **Results of `balbin-entities.xpl` are archived by hand** into dated subfolders of `entities/data`
+  (`2026-05-10`, …, `2026-09-13`), so the default `entities-directory` of `local.open-refine.xpl`
+  (`entities/data`) usually holds no `persons.xml` etc. and the pipeline fails with `FODC0005`; pass the folder
+  of the right run (`-option:entities-directory=../../../local/edition/entities/data/2026-09-13`).
+- **A relative URI passed as a stylesheet parameter is resolved against the stylesheet**, not the pipeline:
+  `open-refine-find-processed.xsl` calls `doc($wikidata-uri)`, so the former value
+  `../../../../local/edition/…` was relative to `src/xslt/open-refine/`. Pass absolute URIs to stylesheets.
+- **PowerShell scripts need CRLF.** `.gitattributes` keeps `.ps1`, `.cmd` and `.bat` in CRLF and `.sh` in LF,
+  but Write/Edit tools write LF: convert `.ps1` back to CRLF after every change.

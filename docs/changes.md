@@ -1,5 +1,70 @@
 # Changes
 
+## 2026-12-06 – Ranges of chapters for the entity pipelines; CRLF in PowerShell scripts
+
+- **Request:** select the range of chapters of `balbin-entities.xpl` and `local.open-refine.xpl` in
+  `src/data/conversion.xml` like `balbin-conversion.xpl`; PowerShell scripts must have CRLF line endings.
+- **What:**
+  - `balbin-entities.xpl`: option `chapters` replaced by `range` (default `17-19`, as before); new input port
+    `configuration` (`src/data/conversion.xml`); the lists of entities are read from
+    `{output-directory of the configuration}/open-refine/{range}/` (`local-uri` was the absolute path of
+    `named-entities-nlp-config.xml` with `{chapters}` inserted, same files); an unknown range fails with
+    `bcl:unknown-range` before `named-entities/udpipe` is deleted;
+  - `local.open-refine.xpl`: the source port is `src/data/conversion.xml`, the option `range` (default `17-19`)
+    selects the range, whose `output-file-name` names the loaded OpenRefine data (and the TEI of the disabled
+    export); `output-directory` comes from the configuration (it was `../../../text/output`, a directory that
+    does not exist; used only by the disabled export) and can be overridden; `wikidata-uri` is absolute, from
+    the configuration; new option `resources-data-directory` (default unchanged, `resources/data` next to the
+    repository); options `chapters-file-name` and commented-out alternatives removed; the disabled call of
+    `bcl:export-for-open-refine` passed `file-name` instead of `chapters-file-name`;
+  - `.ps1` scripts converted to CRLF; `.gitattributes` keeps `.ps1`, `.cmd`, `.bat` in CRLF;
+  - `src/run/local.README.md` and `src/run/local.open-refine.xpl` are no longer versioned (`.gitignore`:
+    `local.*`, at the user's request) and were removed from the whole history (`git filter-branch`, force push);
+    they stay in the working tree and the changes above exist only there.
+- **Why:** a new range had to be set in three places of two pipelines; LF scripts may fail in Windows.
+- **Result:** `local.open-refine.xpl -option:range=17-19` (with `entities-directory` = `entities/data/2026-09-13`)
+  gives `open-refine.xml` byte-identical to `resources/data/open-refine.xml`; `open-refine-refined.xml` has the
+  same 1411 items, differing only by Wikidata IDs added since September to `open-refine-wikidata.xml`. The start
+  of `balbin-entities.xpl` (up to the call of UDPipe) gives the same files with `17-19` in the path; both
+  pipelines fail with `bcl:unknown-range` for `range=99`. UDPipe was not called. All `.ps1` scripts parse and
+  show help.
+
+## 2026-12-06 – Reorganised source code: scripts, stylesheets, libraries, configuration
+
+- **Request:** organise the XProc sources better: launch scripts into a folder of their own, `.cmd` launchers
+  converted to `.ps1` and `.sh`, the conversion stylesheets `tei-*.xsl` into a subfolder; libraries named
+  `*-xpc-lib.xpl`, standalone pipelines in `src/run`, bilingual documentation in all pipelines and libraries,
+  configuration instead of editing pipelines; unused code kept with a TODO comment.
+- **What:**
+  - launch scripts moved from `src/run/` to `src/scripts/`; they no longer change the working directory
+    (`Push-Location`, `cd`), pass the pipeline and `config.xml` as absolute paths, and all have help with
+    examples (`-Help`, `--help`); defaults of the Python launchers are absolute (relative arguments are now
+    relative to the current directory, not to `src/run`);
+  - `get-images-from-facsimiles.cmd` → `facsimiles.{ps1,sh}` (the pipeline now has the defaults
+    `source` = `src/data/facsimiles.xml`, `output-directory` = `local/edition`); `get-images-from-iiif.cmd` →
+    `resources.{ps1,sh}` (the `.cmd` ran `balbin-resources.xpl` despite its name; its continuation characters
+    were missing, so only `Morgana balbin-resources.xpl` was executed); new `conversion.{ps1,sh}`;
+  - `src/xslt/tei-*.xsl`, `translation-xml-to-tei.xsl`, `xml-fix-element-names.xsl` → `src/xslt/conversion/`;
+    `tei-to-{jinn-tap,open-refine,plain-text}.xsl` → `src/xslt/export/`; `translation-xml-to-tei.xsl` now reads
+    the TEI header from `../../data/`;
+  - `balbin-conversion-library.xpl` → `balbin-conversion-xpc-lib.xpl`, `balbin-wikidata.xpl` →
+    `balbin-wikidata-xpc-lib.xpl`; `balbin-materials.xpl`, `balbin-docx.xpl` → `src/run/`; step
+    `bcm:get-imaages-from-iiif` renamed `bcm:get-images-from-iiif` (not called anywhere);
+  - `balbin-conversion.xpl` reads the chapter ranges from `src/data/conversion.xml` (source port) and selects one
+    with the option `range` (default `00-19`, as before); new options `target-format`, `input-directory`,
+    `output-directory`; an unknown range fails with `bcl:unknown-range`. The range used to be derived from the
+    name of the DOCX on the source port (`$key`, `$params`); the disabled alternative calls and commented-out
+    input files were removed. Inner step option `reusult-file-name` renamed `result-file-name`;
+  - bilingual `p:documentation` (en, cs) for every pipeline, library and step; TODO comments on unused or
+    unfinished code (`tei-remove-empty-seg.xsl`, `iiif-to-tei.xquery`, `bcl:convert-source`, the disabled
+    `tei-add-bibl-ed.xsl`, `bcm:get-iiif-manifest`, `bcm:get-images-from-iiif`, `balbin-docx.xpl`) and on
+    questionable code (plain text written for `annotation`, unused options).
+- **Why:** scripts, pipelines and stylesheets of different kinds were mixed in one folder; adding a chapter range
+  required changes in two places of the pipeline code.
+- **Result:** the conversion of range 00-19 gives byte-identical outputs before and after the change (all 8 files);
+  all run pipelines and libraries compile in Morgana; scripts checked with a stub processor (arguments, help,
+  exit codes 0/2). The other pipelines were not run (they call web services or change data).
+
 ## 2026-12-06 – Editors' review of Animadversiones ad clypeos
 
 - **Request:** run the editors' review (`docs/revision.md`) on

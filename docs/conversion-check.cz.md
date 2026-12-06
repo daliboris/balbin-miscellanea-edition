@@ -1,4 +1,4 @@
-<!-- source-version: 2026-11-07T01:49:11 -->
+<!-- source-version: 2026-12-06T14:23:47 -->
 # Kontrola konverze DOCX → TEI
 
 `src/python/compare_docx_tei.py` porovnává znění DOCX s překladem a TEI, které z něj vytvoří
@@ -9,18 +9,19 @@ Stačí standardní knihovna Pythonu (vyzkoušeno s Pythonem 3.14).
 
 ## Spuštění
 
-Ze složky `src/run` (PowerShell):
+Z libovolné složky (PowerShell; příklady se spouštějí ze složky repozitáře):
 
 ```powershell
-./check-conversion.ps1
-./check-conversion.ps1 -Docx <soubor.docx> -Tei <soubor.xml> -Output <report.md> -Whitespace
+src/scripts/check-conversion.ps1
+src/scripts/check-conversion.ps1 -Docx <soubor.docx> -Tei <soubor.xml> -Output <report.md> -Whitespace
 ```
 
-Git Bash / Linux: `./check-conversion.sh [docx] [tei] [výstup] [--whitespace]`.
+Git Bash / Linux: `src/scripts/check-conversion.sh [docx] [tei] [výstup] [--whitespace]`. Relativní cesty jsou
+relativní k aktuální složce; `-Help` / `--help` vypíše všechny parametry.
 
-Výchozí hodnoty: `../../../local/edition/text/input/docx/MM_II_00-19_po_korr_2026_1106.docx`,
-`../../../local/edition/text/output/tei/miscellanea-decas-ii-liber-i-00-19.xml`, report
-`../../_/debug/conversion-check.md` (ignorováno gitem). Návratový kód 0 = žádné textové rozdíly, 1 = rozdíly
+Výchozí hodnoty: `local/edition/text/input/docx/MM_II_00-19_po_korr_2026_1106.docx` a
+`local/edition/text/output/tei/miscellanea-decas-ii-liber-i-00-19.xml` vedle tohoto repozitáře, report
+`_/debug/conversion-check.md` v repozitáři (ignorováno gitem). Návratový kód 0 = žádné textové rozdíly, 1 = rozdíly
 nalezeny.
 
 ## Co se porovnává

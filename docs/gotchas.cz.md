@@ -1,4 +1,4 @@
-<!-- source-version: 2026-12-06T12:01:50 -->
+<!-- source-version: 2026-12-06T22:13:14 -->
 # Úskalí
 
 - **Čísla poznámek v DOCX ≠ čísla poznámek v TEI.** Marginálie jsou v DOCX zapsány jako poznámky pod čarou
@@ -75,3 +75,19 @@
   z Kácova) je osoba i rod (ověřeno 2026-11-29). Duplicity pocházejí z exportů OpenRefine (stejná položka
   Wikidat ve dvou řádcích nebo dvou typech entit); před validací úplného dokumentu je třeba je opravit tam nebo
   v rejstřících.
+- **Relativní cesty ve spouštěcích skriptech:** cesty předávané pipelině (`-option:…`, parametry skriptů jako
+  `-DebugPath`, `-OutputDirectory`) vyhodnocuje pipelina vůči svému umístění (`src/run/`), ne vůči aktuální
+  složce; cesty předávané spouštěčům v Pythonu jsou relativní k aktuální složce. Skripty proto nesmějí měnit
+  složku (`cd`): změněná pracovní složka by potichu změnila význam cest zadaných uživatelem.
+- **Cesty v konfiguracích `src/data/*.xml` jsou relativní k jejich `xml:base`** (`../../../local/edition/`);
+  `base-uri(/*)` vrací tuto složku, ne soubor konfigurace (pro zprávy použijte
+  `p:document-property(/, 'base-uri')`).
+- **Výsledky `balbin-entities.xpl` se ručně archivují** do podsložek `entities/data` podle data
+  (`2026-05-10`, …, `2026-09-13`), takže ve výchozí složce `entities-directory` pipeliny `local.open-refine.xpl`
+  (`entities/data`) obvykle `persons.xml` atd. nejsou a pipelina skončí chybou `FODC0005`; zadejte složku
+  správného běhu (`-option:entities-directory=../../../local/edition/entities/data/2026-09-13`).
+- **Relativní URI předané šabloně jako parametr se vyhodnocuje vůči šabloně**, ne vůči pipelině:
+  `open-refine-find-processed.xsl` volá `doc($wikidata-uri)`, takže dřívější hodnota
+  `../../../../local/edition/…` byla relativní k `src/xslt/open-refine/`. Šablonám předávejte absolutní URI.
+- **Skripty PowerShellu potřebují CRLF.** `.gitattributes` drží `.ps1`, `.cmd` a `.bat` v CRLF a `.sh` v LF,
+  nástroje Write/Edit ale zapisují LF: `.ps1` po každé změně převeďte zpět na CRLF.

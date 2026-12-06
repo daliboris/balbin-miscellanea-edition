@@ -1,4 +1,4 @@
-<!-- source-version: 2026-12-06T13:28:20 -->
+<!-- source-version: 2026-12-06T14:23:55 -->
 # Redakční kontrola překladu (korektury)
 
 Nástroje pro kontrolu DOCX s překladem před konverzí: z celého přečteného textu vzniknou nálezy (pravopis,
@@ -25,22 +25,25 @@ textu a komentář začíná „Pozn. n, úsek „…“:“.
 
 ## Postup pro novou knihu
 
-1. Jednou `./revision.ps1 -Stage setup` (Python venv s `lxml` v `_/revision-venv`, balíček Node `docx`
+Skripty se spouštějí z libovolné složky (příklady ze složky repozitáře); relativní cesty jsou relativní k aktuální
+složce, `-Help` / `--help` vypíše všechny parametry.
+
+1. Jednou `src/scripts/revision.ps1 -Stage setup` (Python venv s `lxml` v `_/revision-venv`, balíček Node `docx`
    v `src/python/revision/node_modules`; potřebuje Python 3 a Node.js).
 2. Vytvořit `src/python/revision/books/<kniha>/` s `book.json` (zkopírovat `misc-ii-2` a upravit). Data knihy
    obsahují nálezy, které jsou interní pro redakci: `books/` je ignorovaná gitem a nesmí se commitovat.
-3. `./revision.ps1 -Docx <soubor.docx> -Book <kniha> -Stage text` zapíše `_/revision/<kniha>/docx_text.txt`
+3. `src/scripts/revision.ps1 -Docx <soubor.docx> -Book <kniha> -Stage text` zapíše `_/revision/<kniha>/docx_text.txt`
    (hlavní text s vloženými poznámkami `⟦n: …⟧`, značky stran `[n]`) a `notes_markup.txt` (poznámky s kurzívou jako
    `*…*`).
 4. Přečíst celý text a napsat `findings.py`: seznam `F` položek `(kategorie, kotva, problém, oprava[, dict(occ=N)])`.
    Kotva je doslovný úsek textu DOCX, který se musí vyskytovat právě jednou (jinak se uvede `occ`, pořadí výskytu);
    kategorie jsou v `CATS`. Napsat `bib_spec.py`: `MANUAL` = `(poznámka, původní text, opravené znění s *kurzívou*
    nebo None)`. Doplnit systémové oddíly `book.json` (počty variant apod.).
-5. `./revision.ps1 -Docx <soubor.docx> -Book <kniha> -Stage all` (= `dots review bib verify`). Existující výstupy
+5. `src/scripts/revision.ps1 -Docx <soubor.docx> -Book <kniha> -Stage all` (= `dots review bib verify`). Existující výstupy
    se bez `-Force` nepřepíšou.
 6. Zkontrolovat výstupy ve Wordu; `verify` hlásí, zda kopie zachovávají text překladu.
 
-Bash: `./revision.sh -d <soubor.docx> -b <kniha> [-o adresář] [-w adresář] [-f] text all`.
+Bash: `src/scripts/revision.sh -d <soubor.docx> -b <kniha> [-o adresář] [-w adresář] [-f] text all`.
 
 ### `book.json`
 

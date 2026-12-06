@@ -24,22 +24,25 @@ main text and the comment starts with „Pozn. n, úsek „…“:“.
 
 ## Workflow for a new book
 
-1. `./revision.ps1 -Stage setup` once (Python venv with `lxml` in `_/revision-venv`, Node package `docx` in
+The scripts run from any directory (the examples from the repository folder); relative paths are relative to the
+current directory, `-Help` / `--help` shows all parameters.
+
+1. `src/scripts/revision.ps1 -Stage setup` once (Python venv with `lxml` in `_/revision-venv`, Node package `docx` in
    `src/python/revision/node_modules`; needs Python 3 and Node.js).
 2. Create `src/python/revision/books/<book>/` with `book.json` (copy `misc-ii-2` and adapt it). The book data
    contain the findings, which are internal to the editors: `books/` is git-ignored and must not be committed.
-3. `./revision.ps1 -Docx <file.docx> -Book <book> -Stage text` writes `_/revision/<book>/docx_text.txt` (body text
+3. `src/scripts/revision.ps1 -Docx <file.docx> -Book <book> -Stage text` writes `_/revision/<book>/docx_text.txt` (body text
    with footnotes inlined as `⟦n: …⟧`, page markers `[n]`) and `notes_markup.txt` (footnotes with italics as
    `*…*`).
 4. Read the whole text and write `findings.py`: a list `F` of `(category, anchor, issue, fix[, dict(occ=N)])`.
    The anchor is a verbatim piece of the DOCX text that must occur exactly once (otherwise give `occ`, the index of
    the occurrence); categories are in `CATS`. Write `bib_spec.py`: `MANUAL` = `(footnote, original text, corrected
    markup with *italics* or None)`. Fill in the systemic sections of `book.json` (counts of variants etc.).
-5. `./revision.ps1 -Docx <file.docx> -Book <book> -Stage all` (= `dots review bib verify`). Existing outputs are
+5. `src/scripts/revision.ps1 -Docx <file.docx> -Book <book> -Stage all` (= `dots review bib verify`). Existing outputs are
    not overwritten without `-Force`.
 6. Check the outputs in Word; `verify` reports whether the copies keep the text of the translation.
 
-Bash: `./revision.sh -d <file.docx> -b <book> [-o dir] [-w dir] [-f] text all`.
+Bash: `src/scripts/revision.sh -d <file.docx> -b <book> [-o dir] [-w dir] [-f] text all`.
 
 ### `book.json`
 

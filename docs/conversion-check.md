@@ -8,18 +8,19 @@ Only the Python standard library is needed (tested with Python 3.14).
 
 ## Running
 
-From `src/run` (PowerShell):
+From any directory (PowerShell; the examples run from the repository folder):
 
 ```powershell
-./check-conversion.ps1
-./check-conversion.ps1 -Docx <file.docx> -Tei <file.xml> -Output <report.md> -Whitespace
+src/scripts/check-conversion.ps1
+src/scripts/check-conversion.ps1 -Docx <file.docx> -Tei <file.xml> -Output <report.md> -Whitespace
 ```
 
-Git Bash / Linux: `./check-conversion.sh [docx] [tei] [output] [--whitespace]`.
+Git Bash / Linux: `src/scripts/check-conversion.sh [docx] [tei] [output] [--whitespace]`. Relative paths are
+relative to the current directory; `-Help` / `--help` shows all parameters.
 
-Defaults: `../../../local/edition/text/input/docx/MM_II_00-19_po_korr_2026_1106.docx`,
-`../../../local/edition/text/output/tei/miscellanea-decas-ii-liber-i-00-19.xml`, report
-`../../_/debug/conversion-check.md` (git-ignored). Exit code 0 = no text differences, 1 = differences found.
+Defaults: `local/edition/text/input/docx/MM_II_00-19_po_korr_2026_1106.docx` and
+`local/edition/text/output/tei/miscellanea-decas-ii-liber-i-00-19.xml` next to this repository, report
+`_/debug/conversion-check.md` in the repository (git-ignored). Exit code 0 = no text differences, 1 = differences found.
 
 ## What is compared
 

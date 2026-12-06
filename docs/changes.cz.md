@@ -1,5 +1,70 @@
-<!-- source-version: 2026-12-06T13:28:20 -->
+<!-- source-version: 2026-12-06T22:52:31 -->
 # Změny
+
+## 2026-12-06 – rozsahy kapitol pro pipeliny entit; CRLF ve skriptech PowerShellu
+
+- **Požadavek:** rozsah kapitol pro `balbin-entities.xpl` a `local.open-refine.xpl` vybírat v
+  `src/data/conversion.xml` jako u `balbin-conversion.xpl`; skripty PowerShellu musejí mít konce řádků CRLF.
+- **Co:**
+  - `balbin-entities.xpl`: volbu `chapters` nahradila `range` (výchozí `17-19` jako dřív); nový vstupní port
+    `configuration` (`src/data/conversion.xml`); seznamy entit se čtou ze složky
+    `{output-directory konfigurace}/open-refine/{range}/` (`local-uri` byla absolutní cesta z
+    `named-entities-nlp-config.xml` s vloženým `{chapters}`, tytéž soubory); neznámý rozsah skončí chybou
+    `bcl:unknown-range` dřív, než se smaže `named-entities/udpipe`;
+  - `local.open-refine.xpl`: vstupem je `src/data/conversion.xml`, volba `range` (výchozí `17-19`) vybírá
+    rozsah, jehož `output-file-name` určuje načítaná data pro OpenRefine (a TEI vypnutého exportu);
+    `output-directory` se bere z konfigurace (dřív `../../../text/output`, složka, která neexistuje; používal ji
+    jen vypnutý export) a lze ji přepsat; `wikidata-uri` je absolutní, z konfigurace; nová volba
+    `resources-data-directory` (výchozí hodnota beze změny, `resources/data` vedle repozitáře); volby
+    `chapters-file-name` a zakomentované alternativy odstraněny; vypnuté volání `bcl:export-for-open-refine`
+    předávalo `file-name` místo `chapters-file-name`;
+  - skripty `.ps1` převedeny na CRLF; `.gitattributes` drží `.ps1`, `.cmd`, `.bat` v CRLF;
+  - `src/run/local.README.md` a `src/run/local.open-refine.xpl` se už neverzují (`.gitignore`: `local.*`, na
+    přání uživatele) a byly odstraněny z celé historie (`git filter-branch`, force push); zůstávají v pracovním
+    stromu a úpravy výše jsou jen tam.
+- **Proč:** nový rozsah se musel nastavit na třech místech dvou pipelin; skripty s LF mohou ve Windows selhat.
+- **Výsledek:** `local.open-refine.xpl -option:range=17-19` (s `entities-directory` = `entities/data/2026-09-13`)
+  dává `open-refine.xml` bajtově shodný s `resources/data/open-refine.xml`; `open-refine-refined.xml` má
+  stejných 1411 položek a liší se jen identifikátory Wikidat doplněnými od září do `open-refine-wikidata.xml`.
+  Začátek `balbin-entities.xpl` (až před volání UDPipe) dává tytéž soubory s `17-19` v cestě; obě pipeliny pro
+  `range=99` skončí chybou `bcl:unknown-range`. UDPipe se nevolal. Všechny skripty `.ps1` se dají načíst a
+  zobrazí nápovědu.
+
+## 2026-12-06 – reorganizace zdrojových kódů: skripty, šablony, knihovny, konfigurace
+
+- **Požadavek:** lépe uspořádat zdrojové kódy XProc: spouštěcí skripty do vlastní složky, spouštěče `.cmd`
+  převést na `.ps1` a `.sh`, šablony konverze `tei-*.xsl` do podsložky; knihovny pojmenovat `*-xpc-lib.xpl`,
+  samostatné pipeliny do `src/run`, dvojjazyčná dokumentace ve všech pipelinách a knihovnách, konfigurace místo
+  úprav pipelin; nepoužívaný kód ponechat s komentářem TODO.
+- **Co:**
+  - spouštěcí skripty přesunuty ze `src/run/` do `src/scripts/`; už nemění pracovní složku (`Push-Location`,
+    `cd`), pipelinu i `config.xml` předávají absolutní cestou a všechny mají nápovědu s příklady (`-Help`,
+    `--help`); výchozí hodnoty spouštěčů v Pythonu jsou absolutní (relativní argumenty jsou nyní relativní
+    k aktuální složce, ne k `src/run`);
+  - `get-images-from-facsimiles.cmd` → `facsimiles.{ps1,sh}` (pipelina má nyní výchozí hodnoty
+    `source` = `src/data/facsimiles.xml`, `output-directory` = `local/edition`); `get-images-from-iiif.cmd` →
+    `resources.{ps1,sh}` (`.cmd` navzdory názvu spouštěl `balbin-resources.xpl`; chyběly v něm znaky pro
+    pokračování řádku, takže se provedlo jen `Morgana balbin-resources.xpl`); nový `conversion.{ps1,sh}`;
+  - `src/xslt/tei-*.xsl`, `translation-xml-to-tei.xsl`, `xml-fix-element-names.xsl` → `src/xslt/conversion/`;
+    `tei-to-{jinn-tap,open-refine,plain-text}.xsl` → `src/xslt/export/`; `translation-xml-to-tei.xsl` nyní čte
+    hlavičku TEI z `../../data/`;
+  - `balbin-conversion-library.xpl` → `balbin-conversion-xpc-lib.xpl`, `balbin-wikidata.xpl` →
+    `balbin-wikidata-xpc-lib.xpl`; `balbin-materials.xpl`, `balbin-docx.xpl` → `src/run/`; krok
+    `bcm:get-imaages-from-iiif` přejmenován na `bcm:get-images-from-iiif` (nikde se nevolá);
+  - `balbin-conversion.xpl` čte rozsahy kapitol ze `src/data/conversion.xml` (vstupní port) a jeden vybírá volbou
+    `range` (výchozí `00-19` jako dosud); nové volby `target-format`, `input-directory`, `output-directory`;
+    neznámý rozsah skončí chybou `bcl:unknown-range`. Dříve se rozsah odvozoval z názvu dokumentu DOCX na vstupu
+    (`$key`, `$params`); vypnutá alternativní volání a zakomentované vstupní soubory byly odstraněny. Volba
+    vnitřního kroku `reusult-file-name` přejmenována na `result-file-name`;
+  - dvojjazyčná `p:documentation` (en, cs) u každé pipeliny, knihovny a kroku; komentáře TODO u nepoužívaného
+    nebo nedokončeného kódu (`tei-remove-empty-seg.xsl`, `iiif-to-tei.xquery`, `bcl:convert-source`, vypnutá
+    `tei-add-bibl-ed.xsl`, `bcm:get-iiif-manifest`, `bcm:get-images-from-iiif`, `balbin-docx.xpl`) a u sporného
+    kódu (prostý text zapisovaný při `annotation`, nepoužívané volby).
+- **Proč:** skripty, pipeliny a šablony různého druhu byly smíchané v jedné složce; přidání rozsahu kapitol
+  vyžadovalo změny na dvou místech kódu pipeliny.
+- **Výsledek:** konverze rozsahu 00-19 dává před změnou i po ní bajtově shodné výstupy (všech 8 souborů);
+  všechny spouštěcí pipeliny a knihovny se v Morganě zkompilují; skripty ověřeny náhradním procesorem
+  (argumenty, nápověda, návratové kódy 0/2). Ostatní pipeliny spuštěny nebyly (volají webové služby nebo mění data).
 
 ## 2026-12-06 – redakční kontrola Animadversiones ad clypeos
 
