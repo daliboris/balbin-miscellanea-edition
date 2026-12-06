@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ranges of chapters converted from DOCX to TEI and derived formats by src/run/balbin-conversion.xpl
+  (step bcl:convert-directory). The option "range" of the pipeline selects one range by its @id.
+
+  All paths are relative to xml:base (the directory local/edition next to this repository).
+  - input-directory          directory with the translation DOCX files
+  - output-directory         directory for the results (subdirectories tei, jinn-tap, open-refine, ...)
+  - range/@id                name of the range; also the subdirectory of output-directory/open-refine with the
+                             lists of entities, and the value of the option "chapters" of bcl:change-format
+  - range/@file-filter       regular expression selecting the DOCX files of the range in input-directory
+  - range/@output-file-name  name of the result file in each format subdirectory
+  - range/@document-id       @xml:id of the merged TEI document
+  - range/@subtitle          subtitle of the edition (tei:title[@type='sub'])
+  - range/@starting-chapter  number of the first chapter; used for the generated @xml:id values
+
+  Add a new range of chapters by adding a range element. The values come from the former map $params of the
+  pipeline (until 2026-12-06).
+-->
+<bcl:conversion xmlns:bcl="https://www.daliboris.cz/ns/xproc/balbin/conversion"
+ xml:base="../../../local/edition/"
+ input-directory="text/input/docx/"
+ output-directory="text/output/">
+
+ <bcl:range id="00-07"
+  file-filter="^ALL_\.*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-00-07.xml"
+  document-id="miscellanea-decas-ii-liber-i-00-07"
+  subtitle="Kapitoly I až VII"
+  starting-chapter="0" />
+
+ <bcl:range id="08-10"
+  file-filter="08-10.*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-08-10.xml"
+  document-id="miscellanea-decas-ii-liber-i-08-10"
+  subtitle="Kapitoly VIII až X"
+  starting-chapter="8" />
+
+ <bcl:range id="08-15"
+  file-filter="^.*08-15(_.)?[^%\s]*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-08-15.xml"
+  document-id="miscellanea-decas-ii-liber-i-08-15"
+  subtitle="Kapitoly VIII až XV"
+  starting-chapter="8" />
+
+ <bcl:range id="16-19"
+  file-filter="^.*16-19(_.)?[^%\s]*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-16-19.xml"
+  document-id="miscellanea-decas-ii-liber-i-16-19"
+  subtitle="Kapitoly XVI až XIX"
+  starting-chapter="16" />
+
+ <bcl:range id="17-19"
+  file-filter="^.*17-19(_.)?[^%\s]*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-17-19.xml"
+  document-id="miscellanea-decas-ii-liber-i-17-19"
+  subtitle="Kapitoly XVII až XIX"
+  starting-chapter="17" />
+
+ <bcl:range id="00-19"
+  file-filter="^.*00-19(_.)?[^%\s]*\.*"
+  output-file-name="miscellanea-decas-ii-liber-i-00-19.xml"
+  document-id="miscellanea-decas-ii-liber-i-00-19"
+  subtitle="Předmluva, kapitoly I až XIX"
+  starting-chapter="0" />
+
+</bcl:conversion>
